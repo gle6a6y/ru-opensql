@@ -20,7 +20,7 @@ Text-to-SQL — это задача, в которой модели дают с�
 
 ## 2. Related Work
 
-**Классические бенчмарки.** WikiSQL [1] — один из первых больших датасетов для text-to-SQL, вопросы к таблицам Википедии. Spider [2] добавил сложные запросы с JOIN, GROUP BY и вложенными подзапросами и стал стандартом для кросс-доменной оценки: около 10 тысяч вопросов и 200 баз. SPaRC [3] и CoSQL [4] расширили задачу на контекстные и разговорные запросы. BIRD [5] — более реалистичный бенчмарк: больше 12 тысяч пар над 95 базами, большие таблицы, внешние знания и отдельная оценка execution accuracy.
+**Классические бенчмарки.** WikiSQL [1] — один из первых больших датасетов для text-to-SQL, вопросы к таблицам Википедии. Spider [2] добавил сложные запросы с JOIN, GROUP BY и вложенными подзапросами и стал стандартом для кросс-доменной оценки: около 10 тысяч вопросов и 200 баз. SParC [3] и CoSQL [4] расширили задачу на контекстные и разговорные запросы. BIRD [5] — более реалистичный бенчмарк: больше 12 тысяч пар над 95 базами, большие таблицы, внешние знания и отдельная оценка execution accuracy.
 
 **Многоязычные и русские датасеты.** MultiSpider [6] переводит Spider на семь языков, но русского среди них нет. PAUQ [7] — первый публичный text-to-SQL датасет для русского: 8800 примеров в train и 1076 в dev, вопросы и SQL переведены и локализованы, содержимое баз дополнено русскими значениями. RedSQL [8] — доменный бенчмарк 2025 года: 409 пар в девяти областях (банки, медицина, логистика и т.д.), в среднем 15,4 таблицы на базу и 4,6 таблицы на запрос; авторы проверили пять LLM с английскими и русскими промптами. Наш RuOpenSQL меньше и проще, но отличается доменом: оригинальные русские вопросы к реальным открытым данным Москвы, а не перевод или синтетические доменные схемы.
 
@@ -100,16 +100,16 @@ Text-to-SQL — это задача, в которой модели дают с�
 
 1. Zhong V., Xiong C., Socher R. Seq2SQL: Generating Structured Queries from Natural Language using Reinforcement Learning. arXiv:1709.00103, 2017.
 2. Yu T. et al. Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task. EMNLP 2018. arXiv:1809.08887.
-3. Yu T. et al. SPaRC: Cross-Domain Semantic Parsing in Context. ACL 2019. arXiv:1906.02285.
+3. Yu T. et al. SParC: Cross-Domain Semantic Parsing in Context. ACL 2019. arXiv:1906.02285.
 4. Yu T. et al. CoSQL: A Conversational Text-to-SQL Challenge Towards Cross-Domain Natural Language Interfaces to Databases. EMNLP-IJCNLP 2019. arXiv:1909.05378.
-5. Li J. et al. BIRD: A Big Bench for Large-Scale Database Grounded Text-to-SQL Evaluation. arXiv:2305.03111, 2023.
+5. Li J. et al. Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs. arXiv:2305.03111, 2023.
 6. Dou L. et al. MultiSpider: Towards Benchmarking Multilingual Text-to-SQL Semantic Parsing. AAAI 2023. arXiv:2212.13492.
 7. Bakshandaeva D., Somov O., Dmitrieva E., Davydova V., Tutubalina E. PAUQ: Text-to-SQL in Russian. Findings of EMNLP 2022, pp. 2355–2376. https://aclanthology.org/2022.findings-emnlp.175/
 8. Brodskaya I., Tutubalina E., Somov O. Bridging the Gap with RedSQL: A Russian Text-to-SQL Benchmark for Domain-Specific Applications. BSNLP 2025, pp. 76–83. https://aclanthology.org/2025.bsnlp-1.9/
 9. Brown T. et al. Language Models are Few-Shot Learners. NeurIPS 2020. arXiv:2005.14165.
 10. Dong X. et al. C3: Zero-shot Text-to-SQL with ChatGPT. arXiv:2307.07306, 2023.
 11. Pourreza M., Rafiei D. DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction. NeurIPS 2023. arXiv:2304.11015.
-12. Gao D. et al. DAIL-SQL: A Multi-Phase Strategy for Improving LLM-Based Text-to-SQL. arXiv:2308.15126, 2023.
+12. Gao D. et al. Text-to-SQL Empowered by Large Language Models: A Benchmark Evaluation. arXiv:2308.15363, 2023. (метод DAIL-SQL)
 13. Chen X. et al. Teaching Large Language Models to Self-Debug. arXiv:2304.05128, 2023.
 14. Wang X. et al. Self-Consistency Improves Chain of Thought Reasoning in Language Models. ICLR 2023. arXiv:2203.11171.
 15. Qwen Team. Qwen2.5-Coder Technical Report. arXiv:2409.12186, 2024.
