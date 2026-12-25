@@ -55,7 +55,7 @@ report/               report.pdf и исходник
 python src/fetch_mos.py      # скачать сырые JSON (data.mos.ru API v2, без ключа)
 python src/build_dbs.py      # собрать 4 SQLite-базы
 python src/build_dataset.py  # собрать датасет, сплиты, schema-промпты
-python src/validate_raw_questions.py  # проверить, что все gold SQL исполняются
+python src/validate_dataset.py  # проверить, что все gold SQL исполняются
 python src/evaluate.py --split test --predictions results/qwen_zero_shot_test.jsonl \
     --out-prefix results/qwen_zero_shot_test
 ```
