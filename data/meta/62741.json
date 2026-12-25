@@ -1,0 +1,211 @@
+{
+ "generalInfo": {
+  "fullName": "Информация о количестве станций, вагонов и протяженности линий Московского метрополитена",
+  "fullNameEn": "Information about the number of stations, wagons and the length of the Moscow Metro lines",
+  "publicationStatusTagId": "published",
+  "identNumber": {
+   "inn": "7704786030",
+   "identName": "INSWLMML"
+  },
+  "oiv": {
+   "id": 1157,
+   "name": "Департамент транспорта и развития дорожно-транспортной инфраструктуры города Москвы",
+   "nameEn": "Moscow Department of transport and development of road transport infrastructure "
+  },
+  "respPersonFIO": "Рубченкова Оксана Петровна",
+  "respPersonEmail": "RubchenkovaOP@transport.mos.ru",
+  "respPersonPhone": "(495) 688-04-19",
+  "thematicCategory": {
+   "id": 12,
+   "name": "Дороги и транспорт",
+   "nameEn": "Roads and transport"
+  },
+  "kindDataset": {
+   "id": 15,
+   "name": "Набор данных"
+  },
+  "typeDataset": {
+   "id": 1,
+   "name": "Городской межотраслевой (межведомственный)"
+  },
+  "keywords": "станция, станции, линия, линии, вагон, метро, метрополитен, протяженность линий",
+  "keywordsEn": "station, stations, line, lines, wagon, metro, subway, length of lines",
+  "accountingObject": "Линии Московского метрополитена, с указанием информации об их протяженности, количестве станций и курсирующих вагонов.",
+  "accountingObjectEn": "Lines of the Moscow metro, with information about their length, the number of stations and running wagons.",
+  "periodUpdate": "Ежеквартально",
+  "firstPublicationDate": "04.10.2021",
+  "seasonality": {
+   "tagId": "notSeasonal",
+   "name": "Несезонный набор данных"
+  },
+  "sefUrl": "7704786030-informatsiya-o-kolichestve-stantsiy-vagonov-i-protyajennosti-liniy-moskovskogo-metropolitena",
+  "polygonsSortingTagId": null,
+  "isClusteredByDistrict": false,
+  "isIsoIndicator": false,
+  "isAvailableIndicator": false,
+  "isDataGovRu": true,
+  "forumLink": null,
+  "isDict": false,
+  "dictTypeTagId": null,
+  "useInDatasets": null,
+  "description": "<p>Набор данных содержит подробную информацию о линиях метрополитена, количестве станций на них, их протяженность и общее количество вагонов, курсирующих на них.</p>\n<p><strong>Современная ситуация в Москве</strong></p>\n<p>Метрополитен по праву считается самым удобным транспортом города. Только метрополитен может обеспечить быструю доставку большого количества пассажиров из одного района Москвы в другой.</p>\n<p>Московский метрополитен входит в ТОП-10 самых больших метро в мире по количеству станций.</p>\n<p>Радиально-кольцевая структура Московского метрополитена воспроизводит исторически сложившуюся планировку Москвы. Линии метрополитена протянулись от центра города к его окраинам, обеспечивая пассажиров надежным и быстрым транспортом.</p>\n<p><strong>А знаете ли вы что?</strong></p>\n<p>В наборе данных содержится подробная информация о станциях, не имеющих собственных входов и выходов, на какой линии они находятся и через какие станции осуществляется вход и выход.</p>\n<p><strong>Современная ситуация в Москве</strong></p>\n<p>Метрополитен по праву считается самым удобным транспортом города. Только метрополитен может обеспечить быструю доставку большого количества пассажиров из одного района Москвы в другой.</p>\n<p>Московский метрополитен входит в ТОП-10 самых больших метро в мире по количеству станций.</p>\n<p>Радиально-кольцевая структура Московского метрополитена воспроизводит исторически сложившуюся планировку Москвы. Линии метрополитена протянулись от центра города к его окраинам, обеспечивая пассажиров надежным и быстрым транспортом.</p>\n<p><strong>А знаете ли вы что?</strong></p>\n<p>Протяженность Большой кольцевой линии (БКЛ) Московского метрополитена составляет 70 км. Таким образом, БКЛ является самой протяженной кольцевой линией метро в мире, обогнав нынешнего &lt;&lt;чемпиона&gt;&gt; среди подземных колец -- Вторую кольцевую линию Пекинского метро (57 км).</p>\n"
+ },
+ "stat": {
+  "rating": 2.8,
+  "numberVotes": 12,
+  "numberView": 19332,
+  "numberDownloads": 470
+ },
+ "actualData": {
+  "versionNum": 1,
+  "versionOpenDate": "04.10.2021 13:00:49",
+  "releaseNum": 24,
+  "releaseCreateDate": "01.09.2026 12:00:22",
+  "releaseOpenDate": "01.09.2026 12:00:22",
+  "validDate": "01.12.2026"
+ },
+ "version": {
+  "attributes": [
+   {
+    "attrId": 3623,
+    "catalogAttrId": 1224860,
+    "techName": "ID",
+    "name": "Код",
+    "enName": "Code",
+    "type": {
+     "name": "Целое число",
+     "typeTag": "integer"
+    },
+    "order": 1,
+    "isDisplay": false,
+    "isDisplayInTable": false,
+    "isDisplayInExport": false,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 5186,
+    "catalogAttrId": 1224861,
+    "techName": "Line",
+    "name": "Линия",
+    "enName": "Line name",
+    "type": {
+     "name": "Справочник",
+     "typeTag": "dict"
+    },
+    "order": 2,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": 2594,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 79075,
+    "catalogAttrId": 1224862,
+    "techName": "NumberOfStations",
+    "name": "Количество станций",
+    "enName": "Number of stations",
+    "type": {
+     "name": "Целое число",
+     "typeTag": "integer"
+    },
+    "order": 3,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 79076,
+    "catalogAttrId": 1224863,
+    "techName": "MetroLineLength",
+    "name": "Эксплуатационная длина (км)",
+    "enName": "Length of metro line",
+    "type": {
+     "name": "Дробное число",
+     "typeTag": "float"
+    },
+    "order": 4,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 79077,
+    "catalogAttrId": 1224864,
+    "techName": "NumberOfCarriages",
+    "name": "Количество вагонов",
+    "enName": "Number of carriages",
+    "type": {
+     "name": "Целое число",
+     "typeTag": "integer"
+    },
+    "order": 5,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": -1,
+    "catalogAttrId": -1,
+    "techName": "global_id",
+    "name": "global_id",
+    "enName": "global_id",
+    "type": {
+     "name": "Целое число",
+     "typeTag": "INTEGER"
+    },
+    "order": 6,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   }
+  ],
+  "versionNum": 1,
+  "openDate": "04.10.2021 13:00:49",
+  "publicationStatusTagId": "actual",
+  "publicationCatalogId": 115425,
+  "hasGeo": false
+ },
+ "release": {
+  "releaseNum": 24,
+  "createDate": "01.09.2026 12:00:22",
+  "openDate": "01.09.2026 12:00:22",
+  "publicationStatus": "actual",
+  "cntObjects": 16
+ },
+ "isFavourite": false,
+ "isSubscribe": false
+}

@@ -1,0 +1,28 @@
+{
+ "ngpt": [
+  "CREATE TABLE agencies (\n            agency_code INTEGER PRIMARY KEY,\n            agency_name TEXT NOT NULL,\n            agency_url TEXT,\n            agency_timezone TEXT\n        )",
+  "CREATE TABLE calendar (\n            service_id INTEGER PRIMARY KEY,\n            monday INTEGER NOT NULL,\n            tuesday INTEGER NOT NULL,\n            wednesday INTEGER NOT NULL,\n            thursday INTEGER NOT NULL,\n            friday INTEGER NOT NULL,\n            saturday INTEGER NOT NULL,\n            sunday INTEGER NOT NULL,\n            start_date TEXT NOT NULL,\n            end_date TEXT NOT NULL\n        )",
+  "CREATE TABLE routes (\n            route_id INTEGER PRIMARY KEY,\n            agency_code INTEGER NOT NULL REFERENCES agencies(agency_code),\n            route_short_name TEXT NOT NULL,\n            route_long_name TEXT NOT NULL,\n            route_type INTEGER NOT NULL\n        )",
+  "CREATE TABLE stops (\n            stop_id INTEGER PRIMARY KEY,\n            stop_name TEXT NOT NULL,\n            transport_type TEXT NOT NULL,\n            has_pavilion INTEGER NOT NULL,\n            electrification TEXT NOT NULL,\n            operator_name TEXT,\n            latitude REAL NOT NULL,\n            longitude REAL NOT NULL\n        )",
+  "CREATE TABLE trips (\n            trip_id TEXT PRIMARY KEY,\n            route_id INTEGER NOT NULL REFERENCES routes(route_id),\n            service_id INTEGER NOT NULL REFERENCES calendar(service_id),\n            direction_id INTEGER NOT NULL\n        )",
+  "CREATE INDEX idx_routes_agency ON routes(agency_code)",
+  "CREATE INDEX idx_trips_route ON trips(route_id)",
+  "CREATE INDEX idx_trips_service ON trips(service_id)"
+ ],
+ "metro": [
+  "CREATE TABLE lines (\n            line TEXT PRIMARY KEY,\n            stations_count INTEGER,\n            length_km REAL,\n            carriages_count INTEGER\n        )",
+  "CREATE TABLE station_flow (\n            id INTEGER PRIMARY KEY,\n            station_name TEXT NOT NULL,\n            line TEXT NOT NULL REFERENCES lines(line),\n            year INTEGER NOT NULL,\n            quarter INTEGER NOT NULL,\n            incoming_passengers INTEGER NOT NULL,\n            outgoing_passengers INTEGER NOT NULL\n        )",
+  "CREATE INDEX idx_flow_line ON station_flow(line)",
+  "CREATE INDEX idx_flow_year ON station_flow(year)"
+ ],
+ "ridership": [
+  "CREATE TABLE monthly (\n            id INTEGER PRIMARY KEY,\n            year INTEGER NOT NULL,\n            month INTEGER NOT NULL,\n            month_name TEXT NOT NULL,\n            transport_type TEXT NOT NULL,\n            passengers INTEGER NOT NULL\n        )"
+ ],
+ "tariffs": [
+  "CREATE TABLE tariff_carriers (\n            tariff_id INTEGER NOT NULL REFERENCES tariffs(id),\n            carrier TEXT NOT NULL,\n            PRIMARY KEY (tariff_id, carrier)\n        )",
+  "CREATE TABLE tariff_zones (\n            tariff_id INTEGER NOT NULL REFERENCES tariffs(id),\n            zone TEXT NOT NULL,\n            PRIMARY KEY (tariff_id, zone)\n        )",
+  "CREATE TABLE tariffs (\n            id INTEGER PRIMARY KEY,\n            tariff_name TEXT NOT NULL,\n            ticket_cost INTEGER NOT NULL,\n            transport_type TEXT NOT NULL,\n            ticket_validity TEXT NOT NULL,\n            number_of_zones INTEGER,\n            tariff_distance TEXT\n        )",
+  "CREATE INDEX idx_tc_tariff ON tariff_carriers(tariff_id)",
+  "CREATE INDEX idx_tz_tariff ON tariff_zones(tariff_id)"
+ ]
+}

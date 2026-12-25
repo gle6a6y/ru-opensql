@@ -1,0 +1,115 @@
+{
+ "total": 255,
+ "by_split": {
+  "train": 140,
+  "test": 65,
+  "dev": 50
+ },
+ "by_db": {
+  "ngpt": 81,
+  "metro": 60,
+  "ridership": 53,
+  "tariffs": 61
+ },
+ "by_difficulty": {
+  "easy": 142,
+  "medium": 90,
+  "hard": 23
+ },
+ "databases": {
+  "ngpt": {
+   "n_questions": 81,
+   "n_tables": 5,
+   "rows": {
+    "agencies": 5,
+    "calendar": 1876,
+    "routes": 959,
+    "stops": 17905,
+    "trips": 148610
+   },
+   "by_split": {
+    "train": 44,
+    "test": 21,
+    "dev": 16
+   },
+   "by_difficulty": {
+    "easy": 45,
+    "medium": 22,
+    "hard": 14
+   }
+  },
+  "metro": {
+   "n_questions": 60,
+   "n_tables": 2,
+   "rows": {
+    "lines": 19,
+    "station_flow": 6756
+   },
+   "by_split": {
+    "test": 16,
+    "train": 32,
+    "dev": 12
+   },
+   "by_difficulty": {
+    "easy": 31,
+    "medium": 23,
+    "hard": 6
+   }
+  },
+  "ridership": {
+   "n_questions": 53,
+   "n_tables": 1,
+   "rows": {
+    "monthly": 514
+   },
+   "by_split": {
+    "test": 13,
+    "train": 29,
+    "dev": 11
+   },
+   "by_difficulty": {
+    "medium": 28,
+    "easy": 24,
+    "hard": 1
+   }
+  },
+  "tariffs": {
+   "n_questions": 61,
+   "n_tables": 3,
+   "rows": {
+    "tariff_carriers": 256,
+    "tariff_zones": 195,
+    "tariffs": 135
+   },
+   "by_split": {
+    "train": 35,
+    "dev": 11,
+    "test": 15
+   },
+   "by_difficulty": {
+    "easy": 42,
+    "medium": 17,
+    "hard": 2
+   }
+  }
+ },
+ "features": {
+  "joins": 30,
+  "subqueries": 28,
+  "has_cte": 0,
+  "has_window": 1,
+  "has_group_by": 51,
+  "has_having": 13,
+  "has_order_by": 55,
+  "has_limit": 45,
+  "has_distinct": 35,
+  "has_like": 25,
+  "has_not_exists": 2,
+  "has_case": 1,
+  "aggregation": 222
+ },
+ "any_join": 30,
+ "any_subquery": 28,
+ "avg_question_words": 8.3,
+ "avg_sql_chars": 93.1
+}

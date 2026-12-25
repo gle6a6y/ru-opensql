@@ -1,0 +1,61 @@
+{"db_id":"tariffs","question":"Сколько всего тарифов в базе?","sql":"SELECT COUNT(*) FROM tariffs;"}
+{"db_id":"tariffs","question":"Сколько различных названий тарифов?","sql":"SELECT COUNT(DISTINCT tariff_name) FROM tariffs;"}
+{"db_id":"tariffs","question":"Сколько различных видов транспорта указано в тарифах?","sql":"SELECT COUNT(DISTINCT transport_type) FROM tariffs;"}
+{"db_id":"tariffs","question":"Сколько различных перевозчиков указано в базе?","sql":"SELECT COUNT(DISTINCT carrier) FROM tariff_carriers;"}
+{"db_id":"tariffs","question":"Сколько различных зон действия встречается в базе?","sql":"SELECT COUNT(DISTINCT zone) FROM tariff_zones;"}
+{"db_id":"tariffs","question":"Сколько стоит «Единый» не более 2 поездок?","sql":"SELECT ticket_cost FROM tariffs WHERE tariff_name = '«Единый» не более 2 поездок';"}
+{"db_id":"tariffs","question":"Сколько стоит «Единый» на 1 сутки?","sql":"SELECT ticket_cost FROM tariffs WHERE tariff_name = '«Единый» на 1 сутки';"}
+{"db_id":"tariffs","question":"Сколько стоит «Единый» на 3 суток?","sql":"SELECT ticket_cost FROM tariffs WHERE tariff_name = '«Единый» на 3 суток';"}
+{"db_id":"tariffs","question":"Сколько стоит «Единый» на 30 дней для Центральной зоны?","sql":"SELECT ticket_cost FROM tariffs WHERE tariff_name = '«Единый» на 30 дней' AND transport_type LIKE '%в зоне Центральная%';"}
+{"db_id":"tariffs","question":"Сколько стоит «Единый» на 30 дней для Пригородной зоны?","sql":"SELECT ticket_cost FROM tariffs WHERE tariff_name = '«Единый» на 30 дней' AND transport_type LIKE '%в зоне Пригород%';"}
+{"db_id":"tariffs","question":"Сколько стоит «Единый» на 90 дней для Центральной зоны?","sql":"SELECT ticket_cost FROM tariffs WHERE tariff_name = '«Единый» на 90 дней' AND transport_type LIKE '%в зоне Центральная%';"}
+{"db_id":"tariffs","question":"Сколько стоит «Единый» на 365 дней для Центральной зоны?","sql":"SELECT ticket_cost FROM tariffs WHERE tariff_name = '«Единый» на 365 дней' AND transport_type LIKE '%в зоне Центральная%';"}
+{"db_id":"tariffs","question":"Какой тариф самый дорогой? Назовите название и стоимость.","sql":"SELECT tariff_name, ticket_cost FROM tariffs ORDER BY ticket_cost DESC LIMIT 1;"}
+{"db_id":"tariffs","question":"Какой тариф самый дешёвый? Назовите название и стоимость.","sql":"SELECT tariff_name, ticket_cost FROM tariffs ORDER BY ticket_cost ASC LIMIT 1;"}
+{"db_id":"tariffs","question":"Сколько тарифов стоят больше 5000 рублей?","sql":"SELECT COUNT(*) FROM tariffs WHERE ticket_cost > 5000;"}
+{"db_id":"tariffs","question":"Сколько тарифов стоят меньше 100 рублей?","sql":"SELECT COUNT(*) FROM tariffs WHERE ticket_cost < 100;"}
+{"db_id":"tariffs","question":"Какова средняя стоимость билета по всем тарифам? Округлите до целого.","sql":"SELECT ROUND(AVG(ticket_cost)) FROM tariffs;"}
+{"db_id":"tariffs","question":"Сколько тарифов у ГУП «Мосгортранс»?","sql":"SELECT COUNT(*) FROM tariff_carriers WHERE carrier = 'ГУП «Мосгортранс»';"}
+{"db_id":"tariffs","question":"Сколько тарифов у ГУП «Московский метрополитен»?","sql":"SELECT COUNT(*) FROM tariff_carriers WHERE carrier = 'ГУП «Московский метрополитен»';"}
+{"db_id":"tariffs","question":"Сколько тарифов у ОАО «РЖД»?","sql":"SELECT COUNT(*) FROM tariff_carriers WHERE carrier = 'ОАО «РЖД»';"}
+{"db_id":"tariffs","question":"Сколько тарифов у АО «Центральная пригородная пассажирская компания»?","sql":"SELECT COUNT(*) FROM tariff_carriers WHERE carrier = 'АО «Центральная пригородная пассажирская компания»';"}
+{"db_id":"tariffs","question":"Какой перевозчик указан у наибольшего числа тарифов?","sql":"SELECT carrier FROM tariff_carriers GROUP BY carrier ORDER BY COUNT(*) DESC LIMIT 1;"}
+{"db_id":"tariffs","question":"Сколько тарифов действуют в зоне «Зона А»?","sql":"SELECT COUNT(DISTINCT tariff_id) FROM tariff_zones WHERE zone = 'Зона А';"}
+{"db_id":"tariffs","question":"Сколько тарифов действуют в зоне МЦК?","sql":"SELECT COUNT(DISTINCT tariff_id) FROM tariff_zones WHERE zone = 'МЦК';"}
+{"db_id":"tariffs","question":"Сколько тарифов действуют в зоне МЦД?","sql":"SELECT COUNT(DISTINCT tariff_id) FROM tariff_zones WHERE zone = 'МЦД';"}
+{"db_id":"tariffs","question":"Сколько тарифов действуют в зоне «Зона Б»?","sql":"SELECT COUNT(DISTINCT tariff_id) FROM tariff_zones WHERE zone = 'Зона Б';"}
+{"db_id":"tariffs","question":"Сколько тарифов действуют в зоне «Зона Б (в части ЗелАО)»?","sql":"SELECT COUNT(DISTINCT tariff_id) FROM tariff_zones WHERE zone = 'Зона Б (в части ЗелАО)';"}
+{"db_id":"tariffs","question":"Какие зоны действия у тарифа «Единый» на 30 дней для Центральной зоны?","sql":"SELECT z.zone FROM tariff_zones z JOIN tariffs t ON z.tariff_id = t.id WHERE t.tariff_name = '«Единый» на 30 дней' AND t.transport_type LIKE '%в зоне Центральная%' ORDER BY z.zone;"}
+{"db_id":"tariffs","question":"Перечислите перевозчиков тарифа «Единый» на 30 дней для Центральной зоны.","sql":"SELECT c.carrier FROM tariff_carriers c JOIN tariffs t ON c.tariff_id = t.id WHERE t.tariff_name = '«Единый» на 30 дней' AND t.transport_type LIKE '%в зоне Центральная%' ORDER BY c.carrier;"}
+{"db_id":"tariffs","question":"Сколько тарифов имеют срок действия «день продажи»?","sql":"SELECT COUNT(*) FROM tariffs WHERE ticket_validity = 'день продажи';"}
+{"db_id":"tariffs","question":"Сколько тарифов имеют срок действия «с момента изготовления на срок действия носителя»?","sql":"SELECT COUNT(*) FROM tariffs WHERE ticket_validity = 'с момента изготовления на срок действия носителя';"}
+{"db_id":"tariffs","question":"Сколько тарифов имеют число зон, равное 10?","sql":"SELECT COUNT(*) FROM tariffs WHERE number_of_zones = 10;"}
+{"db_id":"tariffs","question":"Сколько тарифов имеют больше 5 зон?","sql":"SELECT COUNT(*) FROM tariffs WHERE number_of_zones > 5;"}
+{"db_id":"tariffs","question":"Какое максимальное число зон указано у тарифа?","sql":"SELECT MAX(number_of_zones) FROM tariffs;"}
+{"db_id":"tariffs","question":"У скольких тарифов не указано число зон?","sql":"SELECT COUNT(*) FROM tariffs WHERE number_of_zones IS NULL;"}
+{"db_id":"tariffs","question":"У скольких тарифов не указано тарифное расстояние?","sql":"SELECT COUNT(*) FROM tariffs WHERE tariff_distance IS NULL;"}
+{"db_id":"tariffs","question":"Сколько тарифов действуют на автобусы Москвы и Московской области?","sql":"SELECT COUNT(*) FROM tariffs WHERE transport_type = 'Автобус, Москва МО';"}
+{"db_id":"tariffs","question":"Сколько тарифов действуют на пригородные электропоезда?","sql":"SELECT COUNT(*) FROM tariffs WHERE transport_type = 'Пригородный электропоезд ЦППК, МТППК';"}
+{"db_id":"tariffs","question":"Сколько тарифов действуют только на автобус?","sql":"SELECT COUNT(*) FROM tariffs WHERE transport_type = 'Автобус';"}
+{"db_id":"tariffs","question":"Сколько тарифов включают метрополитен?","sql":"SELECT COUNT(*) FROM tariffs WHERE transport_type LIKE '%Метрополитен%';"}
+{"db_id":"tariffs","question":"Сколько тарифов включают МЦД?","sql":"SELECT COUNT(*) FROM tariffs WHERE transport_type LIKE '%МЦД%';"}
+{"db_id":"tariffs","question":"Какой самый дорогой тариф действует в зоне «Зона А»? Назовите название и стоимость.","sql":"SELECT t.tariff_name, t.ticket_cost FROM tariffs t JOIN tariff_zones z ON z.tariff_id = t.id WHERE z.zone = 'Зона А' ORDER BY t.ticket_cost DESC LIMIT 1;"}
+{"db_id":"tariffs","question":"Какой самый дешёвый тариф действует в зоне МЦК? Назовите название и стоимость.","sql":"SELECT t.tariff_name, t.ticket_cost FROM tariffs t JOIN tariff_zones z ON z.tariff_id = t.id WHERE z.zone = 'МЦК' ORDER BY t.ticket_cost ASC LIMIT 1;"}
+{"db_id":"tariffs","question":"Сколько тарифов ГУП «Мосгортранс» стоят меньше 100 рублей?","sql":"SELECT COUNT(DISTINCT t.id) FROM tariffs t JOIN tariff_carriers c ON c.tariff_id = t.id WHERE c.carrier = 'ГУП «Мосгортранс»' AND t.ticket_cost < 100;"}
+{"db_id":"tariffs","question":"Сколько тарифов указаны и у ГУП «Мосгортранс», и у ГУП «Московский метрополитен»?","sql":"SELECT COUNT(*) FROM (SELECT tariff_id FROM tariff_carriers WHERE carrier IN ('ГУП «Мосгортранс»', 'ГУП «Московский метрополитен»') GROUP BY tariff_id HAVING COUNT(DISTINCT carrier) = 2);"}
+{"db_id":"tariffs","question":"Сколько тарифов имеют больше трёх перевозчиков?","sql":"SELECT COUNT(*) FROM (SELECT tariff_id FROM tariff_carriers GROUP BY tariff_id HAVING COUNT(*) > 3);"}
+{"db_id":"tariffs","question":"Сколько перевозчиков у тарифа «Единый» на 1 сутки для Центральной зоны?","sql":"SELECT COUNT(*) FROM tariff_carriers c JOIN tariffs t ON c.tariff_id = t.id WHERE t.tariff_name = '«Единый» на 1 сутки' AND t.transport_type LIKE '%в зоне Центральная%';"}
+{"db_id":"tariffs","question":"Сколько зон действия у тарифа «Единый» на 1 сутки для Центральной зоны?","sql":"SELECT COUNT(*) FROM tariff_zones z JOIN tariffs t ON z.tariff_id = t.id WHERE t.tariff_name = '«Единый» на 1 сутки' AND t.transport_type LIKE '%в зоне Центральная%';"}
+{"db_id":"tariffs","question":"Сколько тарифов с названием «Банковская карта с технологией бесконтактной оплаты»?","sql":"SELECT COUNT(*) FROM tariffs WHERE tariff_name = 'Банковская карта с технологией бесконтактной оплаты';"}
+{"db_id":"tariffs","question":"Сколько тарифов содержат в названии «Кошелек»?","sql":"SELECT COUNT(*) FROM tariffs WHERE tariff_name LIKE '%Кошелек%';"}
+{"db_id":"tariffs","question":"Какая максимальная стоимость у тарифов «Банковская карта с технологией бесконтактной оплаты»?","sql":"SELECT MAX(ticket_cost) FROM tariffs WHERE tariff_name = 'Банковская карта с технологией бесконтактной оплаты';"}
+{"db_id":"tariffs","question":"Сколько тарифов в названии содержат слово «обучающихся»?","sql":"SELECT COUNT(*) FROM tariffs WHERE tariff_name LIKE '%обучающихся%';"}
+{"db_id":"tariffs","question":"Сколько тарифов в названии содержат «90 дней»?","sql":"SELECT COUNT(*) FROM tariffs WHERE tariff_name LIKE '%90 дней%';"}
+{"db_id":"tariffs","question":"Сколько тарифов в названии содержат «365 дней»?","sql":"SELECT COUNT(*) FROM tariffs WHERE tariff_name LIKE '%365 дней%';"}
+{"db_id":"tariffs","question":"Какой самый дорогой тариф для обучающихся? Назовите название и стоимость.","sql":"SELECT tariff_name, ticket_cost FROM tariffs WHERE tariff_name LIKE '%обучающихся%' ORDER BY ticket_cost DESC LIMIT 1;"}
+{"db_id":"tariffs","question":"Сколько тарифов в названии содержат слово «льготный» в любом регистре?","sql":"SELECT COUNT(*) FROM tariffs WHERE tariff_name LIKE '%льготный%' OR tariff_name LIKE '%Льготный%';"}
+{"db_id":"tariffs","question":"Выведите пять самых дорогих тарифов: название и стоимость.","sql":"SELECT tariff_name, ticket_cost FROM tariffs ORDER BY ticket_cost DESC LIMIT 5;"}
+{"db_id":"tariffs","question":"Сколько тарифов стоят дороже 10000 рублей?","sql":"SELECT COUNT(*) FROM tariffs WHERE ticket_cost > 10000;"}
+{"db_id":"tariffs","question":"У скольких тарифов указано число зон?","sql":"SELECT COUNT(*) FROM tariffs WHERE number_of_zones IS NOT NULL;"}
+{"db_id":"tariffs","question":"Сколько тарифов имеют срок действия, содержащий «30 дней»?","sql":"SELECT COUNT(*) FROM tariffs WHERE ticket_validity LIKE '%30 дней%';"}
+{"db_id":"tariffs","question":"Сколько тарифов одновременно действуют на метрополитен и включают МЦД?","sql":"SELECT COUNT(*) FROM tariffs WHERE transport_type LIKE '%Метрополитен%' AND transport_type LIKE '%МЦД%';"}

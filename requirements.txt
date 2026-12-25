@@ -1,0 +1,6 @@
+# Зависимости для GPU-части (Colab). Локальная сборка данных и eval используют только stdlib.
+torch>=2.1
+transformers>=4.45
+accelerate>=0.30
+bitsandbytes>=0.43
+sentencepiece>=0.2

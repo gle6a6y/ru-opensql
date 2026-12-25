@@ -1,0 +1,274 @@
+{
+ "generalInfo": {
+  "fullName": "Маршруты и остановки наземного городского пассажирского транспорта (Рейсы маршрутов)",
+  "fullNameEn": "Public transport (trips)",
+  "publicationStatusTagId": "published",
+  "identNumber": {
+   "inn": "7704786030",
+   "identName": "ReysyMarshrutov"
+  },
+  "oiv": {
+   "id": 1157,
+   "name": "Департамент транспорта и развития дорожно-транспортной инфраструктуры города Москвы",
+   "nameEn": "Moscow Department of transport and development of road transport infrastructure "
+  },
+  "respPersonFIO": " Подкорытова Виктория Александровна",
+  "respPersonEmail": "PodkorytovaVA@transport.mos.ru",
+  "respPersonPhone": "+7 (495) 361-79-40 доб. 2027",
+  "thematicCategory": {
+   "id": 12,
+   "name": "Дороги и транспорт",
+   "nameEn": "Roads and transport"
+  },
+  "kindDataset": {
+   "id": 4,
+   "name": "Реестр"
+  },
+  "typeDataset": {
+   "id": 1,
+   "name": "Городской межотраслевой (межведомственный)"
+  },
+  "keywords": "маршрут, маршруты, общественный, остановка, остановки, наземный, городской, транспорт, проезд, рейс, расписание, рейсы, автобус, трамвай, троллейбус",
+  "keywordsEn": "route, routes, public, stop, land, city, transport, travel, flight, schedule, flights, bus, tram, trolley",
+  "accountingObject": "Маршруты и расположенные на них остановки наземного городского транспорта на территории города Москвы",
+  "accountingObjectEn": "Routes and stops of land transportation located on the territory of the city of Moscow",
+  "periodUpdate": "По мере поступления изменений из источников актуализации",
+  "firstPublicationDate": "26.06.2018",
+  "seasonality": {
+   "tagId": "notSeasonal",
+   "name": "Несезонный набор данных"
+  },
+  "sefUrl": "7704786030-marshruty-i-ostanovki-nazemnogo-gorodskogo-passajirskogo-transporta-reysy-marshrutov",
+  "polygonsSortingTagId": null,
+  "isClusteredByDistrict": false,
+  "isIsoIndicator": false,
+  "isAvailableIndicator": false,
+  "isDataGovRu": true,
+  "forumLink": null,
+  "isDict": false,
+  "dictTypeTagId": null,
+  "useInDatasets": null,
+  "description": "<p>General Transit Feed Specification (GTFS) --- общедоступный формат описания расписаний движения общественного транспорта и сопутствующей географической информации, позволяющий использовать эти данные на картах, в планировщиках маршрутов и других подобных сервисах.</p>\n<p>Лента GTFS -- это коллекция, состоящая как минимум из 6 и до 13 CSV файлов (с расширением .txt), содержащихся в .zip файле.</p>\n<p>Справочник набора открытых данных &lt;&lt;Маршруты и остановки наземного городского пассажирского транспорта (Рейсы маршрутов)&gt;&gt; - один из 6-ти обязательных структурных составляющих GTFS.</p>\n"
+ },
+ "stat": {
+  "rating": 1.6,
+  "numberVotes": 178,
+  "numberView": 23618,
+  "numberDownloads": 1383
+ },
+ "actualData": {
+  "versionNum": 1,
+  "versionOpenDate": "26.06.2018 17:22:37",
+  "releaseNum": 119,
+  "releaseCreateDate": "24.12.2026 12:00:38",
+  "releaseOpenDate": "24.12.2026 12:00:33",
+  "validDate": null
+ },
+ "version": {
+  "attributes": [
+   {
+    "attrId": -1,
+    "catalogAttrId": -1,
+    "techName": "global_id",
+    "name": "global_id",
+    "enName": "global_id",
+    "type": {
+     "name": "Целое число",
+     "typeTag": "INTEGER"
+    },
+    "order": 1,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69401,
+    "catalogAttrId": 1153037,
+    "techName": "route_id",
+    "name": "Код маршрута",
+    "enName": "Route code",
+    "type": {
+     "name": "Строка",
+     "typeTag": "string"
+    },
+    "order": 2,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69421,
+    "catalogAttrId": 1153038,
+    "techName": "service_id",
+    "name": "Код перечня дат",
+    "enName": "Code list of dates",
+    "type": {
+     "name": "Строка",
+     "typeTag": "string"
+    },
+    "order": 3,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69408,
+    "catalogAttrId": 1153039,
+    "techName": "trip_id",
+    "name": "Код рейса",
+    "enName": "Trip code",
+    "type": {
+     "name": "Строка",
+     "typeTag": "string"
+    },
+    "order": 4,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69409,
+    "catalogAttrId": 1153040,
+    "techName": "trip_headsign",
+    "name": "Пункт назначения рейса, отображающийся на информационном табло",
+    "enName": "Destination is displayed",
+    "type": {
+     "name": "Строка",
+     "typeTag": "string"
+    },
+    "order": 5,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69771,
+    "catalogAttrId": 1153041,
+    "techName": "direction_id",
+    "name": "Направление движения рейса",
+    "enName": "Direction of trip",
+    "type": {
+     "name": "Целое число",
+     "typeTag": "integer"
+    },
+    "order": 6,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69410,
+    "catalogAttrId": 1153042,
+    "techName": "block_id",
+    "name": "Код связки рейсов",
+    "enName": "Code bunch",
+    "type": {
+     "name": "Строка",
+     "typeTag": "string"
+    },
+    "order": 7,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69411,
+    "catalogAttrId": 1153043,
+    "techName": "volume_id",
+    "name": "Вместимость транспортного средства",
+    "enName": "volume_id",
+    "type": {
+     "name": "Строка",
+     "typeTag": "string"
+    },
+    "order": 8,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69412,
+    "catalogAttrId": 1153044,
+    "techName": "trip_type",
+    "name": "Тип рейса",
+    "enName": "Type of trip",
+    "type": {
+     "name": "Строка",
+     "typeTag": "string"
+    },
+    "order": 9,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   }
+  ],
+  "versionNum": 1,
+  "openDate": "26.06.2018 17:22:37",
+  "publicationStatusTagId": "actual",
+  "publicationCatalogId": 101783,
+  "hasGeo": false
+ },
+ "release": {
+  "releaseNum": 119,
+  "createDate": "24.12.2026 12:00:38",
+  "openDate": "24.12.2026 12:00:33",
+  "publicationStatus": "actual",
+  "cntObjects": 148825
+ },
+ "isFavourite": false,
+ "isSubscribe": false
+}

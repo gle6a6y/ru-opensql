@@ -1,0 +1,60 @@
+{"db_id":"metro","question":"Сколько линий метро в базе?","sql":"SELECT COUNT(*) FROM lines;"}
+{"db_id":"metro","question":"Сколько станций на Сокольнической линии?","sql":"SELECT stations_count FROM lines WHERE line = 'Сокольническая линия';"}
+{"db_id":"metro","question":"Какая линия метро самая длинная?","sql":"SELECT line FROM lines ORDER BY length_km DESC LIMIT 1;"}
+{"db_id":"metro","question":"Какая линия метро самая короткая среди линий с известной длиной?","sql":"SELECT line FROM lines WHERE length_km IS NOT NULL ORDER BY length_km ASC LIMIT 1;"}
+{"db_id":"metro","question":"Сколько вагонов на Замоскворецкой линии?","sql":"SELECT carriages_count FROM lines WHERE line = 'Замоскворецкая линия';"}
+{"db_id":"metro","question":"На какой линии больше всего вагонов?","sql":"SELECT line FROM lines ORDER BY carriages_count DESC LIMIT 1;"}
+{"db_id":"metro","question":"Сколько всего станций на линиях, для которых есть данные?","sql":"SELECT SUM(stations_count) FROM lines WHERE stations_count IS NOT NULL;"}
+{"db_id":"metro","question":"Сколько всего вагонов на линиях, для которых есть данные?","sql":"SELECT SUM(carriages_count) FROM lines WHERE carriages_count IS NOT NULL;"}
+{"db_id":"metro","question":"Какова средняя протяжённость линии по линиям с известной длиной? Округлите до одного знака после запятой.","sql":"SELECT ROUND(AVG(length_km), 1) FROM lines WHERE length_km IS NOT NULL;"}
+{"db_id":"metro","question":"Сколько линий имеют протяжённость больше 40 км?","sql":"SELECT COUNT(*) FROM lines WHERE length_km > 40;"}
+{"db_id":"metro","question":"Какие линии имеют 31 станцию?","sql":"SELECT line FROM lines WHERE stations_count = 31 ORDER BY line;"}
+{"db_id":"metro","question":"Сколько линий не имеют данных о протяжённости?","sql":"SELECT COUNT(*) FROM lines WHERE length_km IS NULL;"}
+{"db_id":"metro","question":"Назовите линии, для которых нет данных о числе станций.","sql":"SELECT line FROM lines WHERE stations_count IS NULL ORDER BY line;"}
+{"db_id":"metro","question":"Сколько станций на самой длинной линии метро?","sql":"SELECT stations_count FROM lines WHERE length_km = (SELECT MAX(length_km) FROM lines);"}
+{"db_id":"metro","question":"У какой линии больше всего станций на километр длины?","sql":"SELECT line FROM lines WHERE length_km IS NOT NULL ORDER BY stations_count * 1.0 / length_km DESC LIMIT 1;"}
+{"db_id":"metro","question":"Сколько станций на линии, у которой больше всего вагонов?","sql":"SELECT stations_count FROM lines WHERE carriages_count = (SELECT MAX(carriages_count) FROM lines);"}
+{"db_id":"metro","question":"Сколько вагонов в сумме у линий протяжённостью больше 40 км?","sql":"SELECT SUM(carriages_count) FROM lines WHERE length_km > 40;"}
+{"db_id":"metro","question":"Сколько линий имеют больше 25 станций?","sql":"SELECT COUNT(*) FROM lines WHERE stations_count > 25;"}
+{"db_id":"metro","question":"За какие годы есть данные о пассажиропотоке по станциям метро?","sql":"SELECT DISTINCT year FROM station_flow ORDER BY year;"}
+{"db_id":"metro","question":"Сколько различных станций в таблице пассажиропотока?","sql":"SELECT COUNT(DISTINCT station_name) FROM station_flow;"}
+{"db_id":"metro","question":"Сколько различных линий в таблице пассажиропотока?","sql":"SELECT COUNT(DISTINCT line) FROM station_flow;"}
+{"db_id":"metro","question":"Сколько всего пассажиров вошло на станции метро в 2025 году?","sql":"SELECT SUM(incoming_passengers) FROM station_flow WHERE year = 2025;"}
+{"db_id":"metro","question":"Сколько всего пассажиров вышло со станций метро в 2025 году?","sql":"SELECT SUM(outgoing_passengers) FROM station_flow WHERE year = 2025;"}
+{"db_id":"metro","question":"Сколько пассажиров вошло и вышло (в сумме) в 2024 году?","sql":"SELECT SUM(incoming_passengers) + SUM(outgoing_passengers) FROM station_flow WHERE year = 2024;"}
+{"db_id":"metro","question":"На сколько вырос входящий поток с 2021 по 2025 год?","sql":"SELECT (SELECT SUM(incoming_passengers) FROM station_flow WHERE year = 2025) - (SELECT SUM(incoming_passengers) FROM station_flow WHERE year = 2021);"}
+{"db_id":"metro","question":"Какая станция приняла больше всего пассажиров в 2025 году?","sql":"SELECT station_name FROM station_flow WHERE year = 2025 GROUP BY station_name ORDER BY SUM(incoming_passengers) DESC LIMIT 1;"}
+{"db_id":"metro","question":"Какая станция приняла больше всего пассажиров в 2024 году?","sql":"SELECT station_name FROM station_flow WHERE year = 2024 GROUP BY station_name ORDER BY SUM(incoming_passengers) DESC LIMIT 1;"}
+{"db_id":"metro","question":"Какая станция имеет наибольший исходящий поток в 2025 году?","sql":"SELECT station_name FROM station_flow WHERE year = 2025 GROUP BY station_name ORDER BY SUM(outgoing_passengers) DESC LIMIT 1;"}
+{"db_id":"metro","question":"Какая станция имеет максимальную разницу «входящие минус исходящие» в 2025 году?","sql":"SELECT station_name FROM station_flow WHERE year = 2025 GROUP BY station_name ORDER BY SUM(incoming_passengers) - SUM(outgoing_passengers) DESC LIMIT 1;"}
+{"db_id":"metro","question":"Сколько пассажиров вошло на станцию «Митино» в 2025 году?","sql":"SELECT SUM(incoming_passengers) FROM station_flow WHERE year = 2025 AND station_name = 'Митино';"}
+{"db_id":"metro","question":"Сколько пассажиров вошло на станцию «Митино» в IV квартале 2025 года?","sql":"SELECT incoming_passengers FROM station_flow WHERE year = 2025 AND quarter = 4 AND station_name = 'Митино';"}
+{"db_id":"metro","question":"Сколько пассажиров прошло через станцию «ВДНХ» (вход плюс выход) в 2025 году?","sql":"SELECT SUM(incoming_passengers) + SUM(outgoing_passengers) FROM station_flow WHERE year = 2025 AND station_name = 'ВДНХ';"}
+{"db_id":"metro","question":"Сколько пассажиров вошло на станции Кольцевой линии в 2025 году?","sql":"SELECT SUM(incoming_passengers) FROM station_flow WHERE year = 2025 AND line = 'Кольцевая линия';"}
+{"db_id":"metro","question":"Сколько пассажиров вошло на станции Сокольнической линии в 2024 году?","sql":"SELECT SUM(incoming_passengers) FROM station_flow WHERE year = 2024 AND line = 'Сокольническая линия';"}
+{"db_id":"metro","question":"Какая линия имела наибольший входящий поток в 2025 году?","sql":"SELECT line FROM station_flow WHERE year = 2025 GROUP BY line ORDER BY SUM(incoming_passengers) DESC LIMIT 1;"}
+{"db_id":"metro","question":"Какая линия имела наименьший входящий поток в 2025 году?","sql":"SELECT line FROM station_flow WHERE year = 2025 GROUP BY line ORDER BY SUM(incoming_passengers) ASC LIMIT 1;"}
+{"db_id":"metro","question":"Сколько пассажиров вошло в метро в III квартале 2025 года?","sql":"SELECT SUM(incoming_passengers) FROM station_flow WHERE year = 2025 AND quarter = 3;"}
+{"db_id":"metro","question":"В каком квартале 2025 года входящий поток был максимальным? Укажите номер квартала.","sql":"SELECT quarter FROM station_flow WHERE year = 2025 GROUP BY quarter ORDER BY SUM(incoming_passengers) DESC LIMIT 1;"}
+{"db_id":"metro","question":"В каком квартале 2024 года входящий поток был максимальным? Укажите номер квартала.","sql":"SELECT quarter FROM station_flow WHERE year = 2024 GROUP BY quarter ORDER BY SUM(incoming_passengers) DESC LIMIT 1;"}
+{"db_id":"metro","question":"Сколько станций приняли более 10 млн входящих пассажиров в 2025 году?","sql":"SELECT COUNT(*) FROM (SELECT station_name FROM station_flow WHERE year = 2025 GROUP BY station_name HAVING SUM(incoming_passengers) > 10000000);"}
+{"db_id":"metro","question":"Сколько станций приняли более 20 млн входящих пассажиров в 2025 году?","sql":"SELECT COUNT(*) FROM (SELECT station_name FROM station_flow WHERE year = 2025 GROUP BY station_name HAVING SUM(incoming_passengers) > 20000000);"}
+{"db_id":"metro","question":"Назовите три станции с наибольшим исходящим потоком в 2025 году.","sql":"SELECT station_name FROM station_flow WHERE year = 2025 GROUP BY station_name ORDER BY SUM(outgoing_passengers) DESC LIMIT 3;"}
+{"db_id":"metro","question":"Каково среднее число входящих пассажиров на одну станцию в 2025 году? Округлите до целого.","sql":"SELECT ROUND(SUM(incoming_passengers) * 1.0 / COUNT(DISTINCT station_name)) FROM station_flow WHERE year = 2025;"}
+{"db_id":"metro","question":"Сколько названий станций относятся к нескольким линиям?","sql":"SELECT COUNT(*) FROM (SELECT station_name FROM station_flow GROUP BY station_name HAVING COUNT(DISTINCT line) > 1);"}
+{"db_id":"metro","question":"Сколько различных станций указано для Большой кольцевой линии в таблице пассажиропотока?","sql":"SELECT COUNT(DISTINCT station_name) FROM station_flow WHERE line = 'Большая кольцевая линия';"}
+{"db_id":"metro","question":"Сколько станций имеют нулевой входящий поток в 2025 году?","sql":"SELECT COUNT(*) FROM (SELECT station_name FROM station_flow WHERE year = 2025 GROUP BY station_name HAVING SUM(incoming_passengers) = 0);"}
+{"db_id":"metro","question":"Какая станция имеет наибольшее отношение входящих к исходящим в 2025 году среди станций с ненулевым исходящим потоком?","sql":"SELECT station_name FROM station_flow WHERE year = 2025 GROUP BY station_name HAVING SUM(outgoing_passengers) > 0 ORDER BY SUM(incoming_passengers) * 1.0 / SUM(outgoing_passengers) DESC LIMIT 1;"}
+{"db_id":"metro","question":"Сколько пассажиров вошло на станции в 2026 году по доступным кварталам?","sql":"SELECT SUM(incoming_passengers) FROM station_flow WHERE year = 2026;"}
+{"db_id":"metro","question":"Сколько различных станций имеют данные за 2026 год?","sql":"SELECT COUNT(DISTINCT station_name) FROM station_flow WHERE year = 2026;"}
+{"db_id":"metro","question":"Сколько записей о пассажиропотоке по станциям за 2025 год?","sql":"SELECT COUNT(*) FROM station_flow WHERE year = 2025;"}
+{"db_id":"metro","question":"Сколько пассажиров вошло на станцию «Комсомольская» в 2025 году на Сокольнической линии?","sql":"SELECT SUM(incoming_passengers) FROM station_flow WHERE year = 2025 AND station_name = 'Комсомольская' AND line = 'Сокольническая линия';"}
+{"db_id":"metro","question":"Сколько пассажиров вышло на станции «Комсомольская» Кольцевой линии в 2025 году?","sql":"SELECT SUM(outgoing_passengers) FROM station_flow WHERE year = 2025 AND station_name = 'Комсомольская' AND line = 'Кольцевая линия';"}
+{"db_id":"metro","question":"Какая линия имеет наибольший средний входящий поток на станцию в 2025 году?","sql":"SELECT line FROM station_flow WHERE year = 2025 GROUP BY line ORDER BY SUM(incoming_passengers) * 1.0 / COUNT(DISTINCT station_name) DESC LIMIT 1;"}
+{"db_id":"metro","question":"Назовите три линии с наименьшим входящим потоком в 2025 году.","sql":"SELECT line FROM station_flow WHERE year = 2025 GROUP BY line ORDER BY SUM(incoming_passengers) ASC LIMIT 3;"}
+{"db_id":"metro","question":"Сколько всего пассажиров вошло на станции метро за все годы, представленные в таблице?","sql":"SELECT SUM(incoming_passengers) FROM station_flow;"}
+{"db_id":"metro","question":"Сколько линий имели входящий поток больше 200 млн пассажиров в 2025 году?","sql":"SELECT COUNT(*) FROM (SELECT line FROM station_flow WHERE year = 2025 GROUP BY line HAVING SUM(incoming_passengers) > 200000000);"}
+{"db_id":"metro","question":"Какая станция была самой загруженной по входящему потоку в 2021 году?","sql":"SELECT station_name FROM station_flow WHERE year = 2021 GROUP BY station_name ORDER BY SUM(incoming_passengers) DESC LIMIT 1;"}
+{"db_id":"metro","question":"Сколько различных станций имеют данные за 2025 год?","sql":"SELECT COUNT(DISTINCT station_name) FROM station_flow WHERE year = 2025;"}
+{"db_id":"metro","question":"Сколько пассажиров вышло на станциях Таганско-Краснопресненской линии в 2025 году?","sql":"SELECT SUM(outgoing_passengers) FROM station_flow WHERE year = 2025 AND line = 'Таганско-Краснопресненская линия';"}
+{"db_id":"metro","question":"Сколько станций в 2025 году приняли больше пассажиров, чем в среднем на одну станцию?","sql":"SELECT COUNT(*) FROM (SELECT station_name FROM station_flow WHERE year = 2025 GROUP BY station_name HAVING SUM(incoming_passengers) > (SELECT SUM(incoming_passengers) * 1.0 / COUNT(DISTINCT station_name) FROM station_flow WHERE year = 2025));"}

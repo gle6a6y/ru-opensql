@@ -1,0 +1,211 @@
+{
+ "generalInfo": {
+  "fullName": "Месячный пассажиропоток по всем видам общественного транспорта в городе Москве",
+  "fullNameEn": "Monthly passenger traffic for all types of public transport in the city of Moscow",
+  "publicationStatusTagId": "published",
+  "identNumber": {
+   "inn": "7704786030",
+   "identName": "Mesyachnyypassazhiropotok"
+  },
+  "oiv": {
+   "id": 1157,
+   "name": "Департамент транспорта и развития дорожно-транспортной инфраструктуры города Москвы",
+   "nameEn": "Moscow Department of transport and development of road transport infrastructure "
+  },
+  "respPersonFIO": "Медведенко Олег Игоревич",
+  "respPersonEmail": "MedvedenkoOI@transport.mos.ru",
+  "respPersonPhone": "(495) 185-71-62",
+  "thematicCategory": {
+   "id": 12,
+   "name": "Дороги и транспорт",
+   "nameEn": "Roads and transport"
+  },
+  "kindDataset": {
+   "id": 6,
+   "name": "Перечень"
+  },
+  "typeDataset": {
+   "id": 1,
+   "name": "Городской межотраслевой (межведомственный)"
+  },
+  "keywords": "Пассажиропоток, пассажиры, общественный транспорт, вид транспорта, транспорт Москвы.",
+  "keywordsEn": "Passenger traffic, passengers, public transport, mode of transport, transport of Moscow.",
+  "accountingObject": "Месячный пассажиропоток по всем видам общественного транспорта в городе Москве",
+  "accountingObjectEn": "Monthly passenger traffic for all types of public transport in the city of Moscow",
+  "periodUpdate": "Ежемесячно",
+  "firstPublicationDate": "13.05.2021",
+  "seasonality": {
+   "tagId": "notSeasonal",
+   "name": "Несезонный набор данных"
+  },
+  "sefUrl": "7704786030-mesyachniy-passajiropotok-po-vsem-vidam-obshchestvennogo-transporta-v-gorode-moskve",
+  "polygonsSortingTagId": null,
+  "isClusteredByDistrict": false,
+  "isIsoIndicator": false,
+  "isAvailableIndicator": false,
+  "isDataGovRu": true,
+  "forumLink": null,
+  "isDict": false,
+  "dictTypeTagId": null,
+  "useInDatasets": null,
+  "description": "<p>Набор данных содержит информацию об объеме месячных значений количества пассажиров, перевезенных общественным транспортом города Москвы.</p>\n<p>Данные представлены в разбивке по следующим видам общественного транспорта: автобус, электробус, трамвай, метро и МЦК.</p>\n"
+ },
+ "stat": {
+  "rating": 3.1,
+  "numberVotes": 104,
+  "numberView": 6533,
+  "numberDownloads": 825
+ },
+ "actualData": {
+  "versionNum": 1,
+  "versionOpenDate": "13.05.2021 09:39:06",
+  "releaseNum": 74,
+  "releaseCreateDate": "21.12.2026 18:00:54",
+  "releaseOpenDate": "21.12.2026 18:00:54",
+  "validDate": "21.01.2027"
+ },
+ "version": {
+  "attributes": [
+   {
+    "attrId": 3623,
+    "catalogAttrId": 1219847,
+    "techName": "ID",
+    "name": "Код",
+    "enName": "Code",
+    "type": {
+     "name": "Целое число",
+     "typeTag": "integer"
+    },
+    "order": 1,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 12541,
+    "catalogAttrId": 1219848,
+    "techName": "Year",
+    "name": "Год",
+    "enName": "Year",
+    "type": {
+     "name": "Целое число",
+     "typeTag": "integer"
+    },
+    "order": 2,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 16701,
+    "catalogAttrId": 1219849,
+    "techName": "Month",
+    "name": "Месяц",
+    "enName": "Month",
+    "type": {
+     "name": "Справочник",
+     "typeTag": "dict"
+    },
+    "order": 3,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": 1421,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 78870,
+    "catalogAttrId": 1219850,
+    "techName": "TransportType",
+    "name": "Вид общественного транспорта",
+    "enName": "Type of transport",
+    "type": {
+     "name": "Справочник",
+     "typeTag": "dict"
+    },
+    "order": 4,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": 2658,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 78871,
+    "catalogAttrId": 1219851,
+    "techName": "PassengerTraffic",
+    "name": "Пассажирский поток",
+    "enName": "Passenger traffic",
+    "type": {
+     "name": "Целое число",
+     "typeTag": "integer"
+    },
+    "order": 5,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": -1,
+    "catalogAttrId": -1,
+    "techName": "global_id",
+    "name": "global_id",
+    "enName": "global_id",
+    "type": {
+     "name": "Целое число",
+     "typeTag": "INTEGER"
+    },
+    "order": 6,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   }
+  ],
+  "versionNum": 1,
+  "openDate": "13.05.2021 09:39:06",
+  "publicationStatusTagId": "actual",
+  "publicationCatalogId": 114682,
+  "hasGeo": false
+ },
+ "release": {
+  "releaseNum": 74,
+  "createDate": "21.12.2026 18:00:54",
+  "openDate": "21.12.2026 18:00:54",
+  "publicationStatus": "actual",
+  "cntObjects": 514
+ },
+ "isFavourite": false,
+ "isSubscribe": false
+}

@@ -1,0 +1,316 @@
+{
+ "generalInfo": {
+  "fullName": "Маршруты и остановки наземного городского пассажирского транспорта (Календарь маршрутов)",
+  "fullNameEn": "Public transport (calendar)",
+  "publicationStatusTagId": "published",
+  "identNumber": {
+   "inn": "7704786030",
+   "identName": "KalendarMarshrutov"
+  },
+  "oiv": {
+   "id": 1157,
+   "name": "Департамент транспорта и развития дорожно-транспортной инфраструктуры города Москвы",
+   "nameEn": "Moscow Department of transport and development of road transport infrastructure "
+  },
+  "respPersonFIO": "Подкорытова Виктория Александровна",
+  "respPersonEmail": "PodkorytovaVA@transport.mos.ru",
+  "respPersonPhone": "+7 (495) 361-79-40 доб. 2027",
+  "thematicCategory": {
+   "id": 12,
+   "name": "Дороги и транспорт",
+   "nameEn": "Roads and transport"
+  },
+  "kindDataset": {
+   "id": 4,
+   "name": "Реестр"
+  },
+  "typeDataset": {
+   "id": 1,
+   "name": "Городской межотраслевой (межведомственный)"
+  },
+  "keywords": "маршрут, маршруты, общественный, остановка, остановки, наземный, городской, транспорт, проезд, рейс, расписание, рейсы, автобус, трамвай, троллейбус",
+  "keywordsEn": "route, routes, public, stop, land, city, transport, travel, flight, schedule, flights, bus, tram, trolley",
+  "accountingObject": "Маршруты и расположенные на них остановки наземного городского транспорта на территории города Москвы",
+  "accountingObjectEn": "Routes and stops of land transportation located on the territory of the city of Moscow",
+  "periodUpdate": "По мере поступления изменений из источников актуализации",
+  "firstPublicationDate": "26.06.2018",
+  "seasonality": {
+   "tagId": "notSeasonal",
+   "name": "Несезонный набор данных"
+  },
+  "sefUrl": "7704786030-marshruty-i-ostanovki-nazemnogo-gorodskogo-passajirskogo-transporta-kalendar-marshrutov",
+  "polygonsSortingTagId": null,
+  "isClusteredByDistrict": false,
+  "isIsoIndicator": false,
+  "isAvailableIndicator": false,
+  "isDataGovRu": true,
+  "forumLink": null,
+  "isDict": false,
+  "dictTypeTagId": null,
+  "useInDatasets": null,
+  "description": "<p>General Transit Feed Specification (GTFS) --- общедоступный формат описания расписаний движения общественного транспорта и сопутствующей географической информации, позволяющий использовать эти данные на картах, в планировщиках маршрутов и других подобных сервисах.</p>\n<p>Лента GTFS -- это коллекция, состоящая как минимум из 6 и до 13 CSV файлов (с расширением .txt), содержащихся в .zip файле.</p>\n<p>Справочник набора открытых данных &lt;&lt;Маршруты и остановки наземного городского пассажирского транспорта (Календарь маршрутов)&gt;&gt; - один из 6-ти обязательных структурных составляющих GTFS.</p>\n"
+ },
+ "stat": {
+  "rating": 4.1,
+  "numberVotes": 34,
+  "numberView": 21239,
+  "numberDownloads": 1050
+ },
+ "actualData": {
+  "versionNum": 1,
+  "versionOpenDate": "26.06.2018 17:25:58",
+  "releaseNum": 134,
+  "releaseCreateDate": "24.12.2026 12:01:27",
+  "releaseOpenDate": "24.12.2026 12:01:27",
+  "validDate": null
+ },
+ "version": {
+  "attributes": [
+   {
+    "attrId": -1,
+    "catalogAttrId": -1,
+    "techName": "global_id",
+    "name": "global_id",
+    "enName": "global_id",
+    "type": {
+     "name": "Целое число",
+     "typeTag": "INTEGER"
+    },
+    "order": 1,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69421,
+    "catalogAttrId": 1153056,
+    "techName": "service_id",
+    "name": "Код перечня дат",
+    "enName": "Code list of dates",
+    "type": {
+     "name": "Строка",
+     "typeTag": "string"
+    },
+    "order": 2,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69776,
+    "catalogAttrId": 1153057,
+    "techName": "monday",
+    "name": "Понедельник",
+    "enName": "Monday",
+    "type": {
+     "name": "Целое число",
+     "typeTag": "integer"
+    },
+    "order": 3,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69777,
+    "catalogAttrId": 1153058,
+    "techName": "tuesday",
+    "name": "Вторник",
+    "enName": "Tuesday",
+    "type": {
+     "name": "Целое число",
+     "typeTag": "integer"
+    },
+    "order": 4,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69778,
+    "catalogAttrId": 1153059,
+    "techName": "wednesday",
+    "name": "Среда",
+    "enName": "Wednesday",
+    "type": {
+     "name": "Целое число",
+     "typeTag": "integer"
+    },
+    "order": 5,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69779,
+    "catalogAttrId": 1153060,
+    "techName": "thursday",
+    "name": "Четверг",
+    "enName": "Thursday",
+    "type": {
+     "name": "Целое число",
+     "typeTag": "integer"
+    },
+    "order": 6,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69780,
+    "catalogAttrId": 1153061,
+    "techName": "friday",
+    "name": "Пятница",
+    "enName": "Friday",
+    "type": {
+     "name": "Целое число",
+     "typeTag": "integer"
+    },
+    "order": 7,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69781,
+    "catalogAttrId": 1153062,
+    "techName": "saturday",
+    "name": "Суббота",
+    "enName": "Saturday",
+    "type": {
+     "name": "Целое число",
+     "typeTag": "integer"
+    },
+    "order": 8,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69782,
+    "catalogAttrId": 1153063,
+    "techName": "sunday",
+    "name": "Воскресенье",
+    "enName": "Sunday",
+    "type": {
+     "name": "Целое число",
+     "typeTag": "integer"
+    },
+    "order": 9,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69429,
+    "catalogAttrId": 1153064,
+    "techName": "start_date",
+    "name": "Дата начала действия рейса",
+    "enName": "Start date of trip",
+    "type": {
+     "name": "Строка",
+     "typeTag": "string"
+    },
+    "order": 10,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69430,
+    "catalogAttrId": 1153065,
+    "techName": "end_date",
+    "name": "Дата окончания действия рейса",
+    "enName": "End date of trip",
+    "type": {
+     "name": "Строка",
+     "typeTag": "string"
+    },
+    "order": 11,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   }
+  ],
+  "versionNum": 1,
+  "openDate": "26.06.2018 17:25:58",
+  "publicationStatusTagId": "actual",
+  "publicationCatalogId": 101785,
+  "hasGeo": false
+ },
+ "release": {
+  "releaseNum": 134,
+  "createDate": "24.12.2026 12:01:27",
+  "openDate": "24.12.2026 12:01:27",
+  "publicationStatus": "actual",
+  "cntObjects": 1876
+ },
+ "isFavourite": false,
+ "isSubscribe": false
+}

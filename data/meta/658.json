@@ -1,0 +1,420 @@
+{
+ "generalInfo": {
+  "fullName": "Тарифы на проезд в городском пассажирском транспорте",
+  "fullNameEn": "Fares in urban passenger transport",
+  "publicationStatusTagId": "published",
+  "identNumber": {
+   "inn": "7704786030",
+   "identName": "fares"
+  },
+  "oiv": {
+   "id": 1157,
+   "name": "Департамент транспорта и развития дорожно-транспортной инфраструктуры города Москвы",
+   "nameEn": "Moscow Department of transport and development of road transport infrastructure "
+  },
+  "respPersonFIO": "Булекбаев Ануар Дастанбекович",
+  "respPersonEmail": "BulekbaevAD1@transport.mos.ru",
+  "respPersonPhone": "(495) 957-75-00, доб. 54379",
+  "thematicCategory": {
+   "id": 12,
+   "name": "Дороги и транспорт",
+   "nameEn": "Roads and transport"
+  },
+  "kindDataset": null,
+  "typeDataset": {
+   "id": 1,
+   "name": "Городской межотраслевой (межведомственный)"
+  },
+  "keywords": "тариф, тарифы, проезд, пассажирский, транспорт",
+  "keywordsEn": "passenger, tariff rates, transport, travel",
+  "accountingObject": "Тарифы на проезд, действительные в городском пассажирском транспорте города Москвы",
+  "accountingObjectEn": "Fares are valid in the urban passenger transport of Moscow city",
+  "periodUpdate": "Ежеквартально",
+  "firstPublicationDate": "24.12.2013",
+  "seasonality": {
+   "tagId": "notSeasonal",
+   "name": "Несезонный набор данных"
+  },
+  "sefUrl": "7704786030-tarify-na-proezd-v-gorodskom-passajirskom-transporte",
+  "polygonsSortingTagId": null,
+  "isClusteredByDistrict": false,
+  "isIsoIndicator": false,
+  "isAvailableIndicator": false,
+  "isDataGovRu": true,
+  "forumLink": null,
+  "isDict": false,
+  "dictTypeTagId": null,
+  "useInDatasets": null,
+  "description": "<p>Набор данных позволяет получить информацию о видах билетов и тарифах на проезд в метрополитене и монорельсе, наземном пассажирском транспорте и пригородном железнодорожном транспорте города Москвы. Виды и сроки действия проездных билетов, а также тарифы на услуги по перевозке пассажиров и багажа в ГУП &lt;&lt;Московский метрополитен&gt;&gt; и в ГУП &lt;&lt;Мосгортранс&gt;&gt; утверждены постановлением Правительства Москвы от 15 декабря 2015 г. № 880-ПП &lt;&lt;О проездных билетах, тарифах на услуги по перевозке пассажиров и багажа транспортом общего пользования в городском, включая метрополитен, и пригородном сообщении (за исключением услуг по железнодорожным перевозкам, осуществляемым вне малого кольца московской железной дороги), порядке организации пересадок при проезде на метрополитене и малом кольце московской железной дороги в рамках совершения одной поездки и порядке определения коэффициента использования железнодорожного транспорта в пригородном сообщении на малом кольце московской железной дороги&gt;&gt;.</p>\n<p>Тарифы на проезд в пригородном железнодорожном транспорте города Москвы утверждены постановлением Правительства Москвы от 15 декабря 2015 № 881-ПП &lt;&lt;Об утверждении тарифов на услуги субъектов естественных монополий по железнодорожным перевозкам пассажиров в пригородном сообщении в пределах города Москвы (за исключением услуг по железнодорожным перевозкам на малом кольце московской железной дороги)&gt;&gt;.</p>\n<p><strong>Современная ситуация в Москве</strong></p>\n<p>Транспортная политика столичных властей ориентирована как на улучшение инфраструктуры (развитие метро и пересадочных узлов, дополнительные маршруты наземного транспорта, выделенные полосы, обновление транспортного парка и др.), так и на оптимизацию тарифной системы.</p>\n<p>В результате анализа лучшего зарубежного опыта в области тарифов и билетов на городской транспорт и с учетом особенностей города Москвы в начале 2013 года были введены следующие виды билетов:</p>\n<ul>\n<li>\n<p>Билет &lt;&lt;Единый&gt;&gt; на все виды транспорта на основе привычного билета метро, дополненного возможностью использования на наземном транспорте;</p>\n</li>\n<li>\n<p>Билет &lt;&lt;90 минут&gt;&gt;: действует на одну поездку в метро и неограниченное число поездок на наземном транспорте в течение 90 минут;</p>\n</li>\n<li>\n<p>Транспортная карта &lt;&lt;Тройка&gt;&gt; - пластиковая карта с возможностью пополнения в зависимости от потребности пользования общественным транспортом.</p>\n</li>\n</ul>\n<p>С 1 августа 2013 года были унифицированы тарифы для проезда на наземном общественном транспорте города Москвы с учетом присоединенных территорий. На территории города Москвы выделены две тарифные зоны: зона А -- &lt;&lt;старая Москва&gt;&gt; (включает в себя территории Центрального, Северного, Северо-Восточного, Восточного, Юго-Восточного, Южного, Юго-Западного, Западного (за исключением территории участка 3 внутригородского муниципального образования Кунцево), Северо-Западного административных округов) и Новомосковский административный округ города Москвы, и зона Б -- Троицкий, Зеленоградский административные округа и Внутригородское муниципальное образование Кунцево.</p>\n<p><strong>А знаете ли вы что?</strong></p>\n<p>Для проезда в пригородном железнодорожном транспорте можно оформить разовый или абонементный билет на количество поездок или на определенный срок действия.</p>\n<p>Билеты оформляются в кассах обслуживания:</p>\n<ul>\n<li>\n<p>ОАО &lt;&lt;Центральная пригородная пассажирская компания&gt;&gt;</p>\n</li>\n<li>\n<p>ОАО &lt;&lt;Московско-Тверская пригородная пассажирская компания&gt;&gt;.</p>\n</li>\n</ul>\n<p>Также билеты можно записывать на карту &lt;&lt;Тройка&gt;&gt;, в том числе &lt;&lt;туда-обратно&gt;&gt;, кроме абонемента &lt;&lt;На количество поездок&gt;&gt;.</p>\n<p>В настоящее время Правительство Москвы проводит совместную работу с органами исполнительной власти Московской области и перевозчиками по совершенствованию билетной и тарифной политики на железнодорожном транспорте пригородного сообщения.</p>\n"
+ },
+ "stat": {
+  "rating": 3.2,
+  "numberVotes": 34,
+  "numberView": 146608,
+  "numberDownloads": 6332
+ },
+ "actualData": {
+  "versionNum": 4,
+  "versionOpenDate": "24.01.2017 11:42:46",
+  "releaseNum": 59,
+  "releaseCreateDate": "15.01.2026 19:59:12",
+  "releaseOpenDate": "15.01.2026 19:59:12",
+  "validDate": "15.04.2026"
+ },
+ "version": {
+  "attributes": [
+   {
+    "attrId": 3724,
+    "catalogAttrId": 42922,
+    "techName": "ID",
+    "name": "Локальный идентификатор",
+    "enName": "Code",
+    "type": {
+     "name": "Целое число",
+     "typeTag": "integer"
+    },
+    "order": 1,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 528,
+    "catalogAttrId": 12184,
+    "techName": "NameOfTariff",
+    "name": "Наименование тарифа",
+    "enName": "Tariff name",
+    "type": {
+     "name": "Строка",
+     "typeTag": "string"
+    },
+    "order": 2,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 12923,
+    "catalogAttrId": 46304,
+    "techName": "TicketZone",
+    "name": "Зона действия проездного документа",
+    "enName": "Zone of the ticket",
+    "type": {
+     "name": "Таблица",
+     "typeTag": "table"
+    },
+    "order": 3,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": 18976,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": [
+     {
+      "attrId": 12922,
+      "catalogAttrId": 1062483,
+      "techName": "TicketZone",
+      "name": "Зона действия проездного документа",
+      "enName": "Zone of the ticket",
+      "type": {
+       "name": "Строка",
+       "typeTag": "string"
+      },
+      "order": 1,
+      "isDisplay": true,
+      "isDisplayInTable": true,
+      "isDisplayInExport": true,
+      "systemAttr": [],
+      "childCatalogId": null,
+      "dictId": null,
+      "refDatasetId": null,
+      "refCatalogId": null,
+      "attributes": null
+     },
+     {
+      "attrId": -3,
+      "catalogAttrId": -3,
+      "techName": "global_object_id",
+      "name": "global_object_id",
+      "enName": "global_object_id",
+      "type": {
+       "name": "Целое число",
+       "typeTag": "INTEGER"
+      },
+      "order": 2,
+      "isDisplay": false,
+      "isDisplayInTable": false,
+      "isDisplayInExport": false,
+      "systemAttr": [],
+      "childCatalogId": null,
+      "dictId": null,
+      "refDatasetId": null,
+      "refCatalogId": null,
+      "attributes": null
+     },
+     {
+      "attrId": -1,
+      "catalogAttrId": -1,
+      "techName": "global_id",
+      "name": "global_id",
+      "enName": "global_id",
+      "type": {
+       "name": "Целое число",
+       "typeTag": "INTEGER"
+      },
+      "order": 3,
+      "isDisplay": false,
+      "isDisplayInTable": false,
+      "isDisplayInExport": false,
+      "systemAttr": [],
+      "childCatalogId": null,
+      "dictId": null,
+      "refDatasetId": null,
+      "refCatalogId": null,
+      "attributes": null
+     }
+    ]
+   },
+   {
+    "attrId": -1,
+    "catalogAttrId": -1,
+    "techName": "global_id",
+    "name": "global_id",
+    "enName": "global_id",
+    "type": {
+     "name": "Целое число",
+     "typeTag": "INTEGER"
+    },
+    "order": 4,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 12924,
+    "catalogAttrId": 46306,
+    "techName": "NumberOfZone",
+    "name": "Количество тарифных зон",
+    "enName": "Number of zones",
+    "type": {
+     "name": "Строка",
+     "typeTag": "string"
+    },
+    "order": 5,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 15770,
+    "catalogAttrId": 55178,
+    "techName": "TariffDistance",
+    "name": "Тарифное расстояние",
+    "enName": "Tariff distance",
+    "type": {
+     "name": "Строка",
+     "typeTag": "string"
+    },
+    "order": 6,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 529,
+    "catalogAttrId": 12185,
+    "techName": "TypeOfTransport",
+    "name": "Вид транспорта",
+    "enName": "Type of transport",
+    "type": {
+     "name": "Строка",
+     "typeTag": "string"
+    },
+    "order": 7,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 1814,
+    "catalogAttrId": 26354,
+    "techName": "NameOfCarrier",
+    "name": "Наименование перевозчика",
+    "enName": "Carrier name",
+    "type": {
+     "name": "Таблица",
+     "typeTag": "table"
+    },
+    "order": 8,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": 18975,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": [
+     {
+      "attrId": 1813,
+      "catalogAttrId": 1062482,
+      "techName": "NameOfCarrier",
+      "name": "Наименование перевозчика",
+      "enName": "Carrier name",
+      "type": {
+       "name": "Строка",
+       "typeTag": "string"
+      },
+      "order": 1,
+      "isDisplay": true,
+      "isDisplayInTable": true,
+      "isDisplayInExport": true,
+      "systemAttr": [],
+      "childCatalogId": null,
+      "dictId": null,
+      "refDatasetId": null,
+      "refCatalogId": null,
+      "attributes": null
+     },
+     {
+      "attrId": -3,
+      "catalogAttrId": -3,
+      "techName": "global_object_id",
+      "name": "global_object_id",
+      "enName": "global_object_id",
+      "type": {
+       "name": "Целое число",
+       "typeTag": "INTEGER"
+      },
+      "order": 2,
+      "isDisplay": false,
+      "isDisplayInTable": false,
+      "isDisplayInExport": false,
+      "systemAttr": [],
+      "childCatalogId": null,
+      "dictId": null,
+      "refDatasetId": null,
+      "refCatalogId": null,
+      "attributes": null
+     },
+     {
+      "attrId": -1,
+      "catalogAttrId": -1,
+      "techName": "global_id",
+      "name": "global_id",
+      "enName": "global_id",
+      "type": {
+       "name": "Целое число",
+       "typeTag": "INTEGER"
+      },
+      "order": 3,
+      "isDisplay": false,
+      "isDisplayInTable": false,
+      "isDisplayInExport": false,
+      "systemAttr": [],
+      "childCatalogId": null,
+      "dictId": null,
+      "refDatasetId": null,
+      "refCatalogId": null,
+      "attributes": null
+     }
+    ]
+   },
+   {
+    "attrId": 530,
+    "catalogAttrId": 12187,
+    "techName": "TicketCost",
+    "name": "Стоимость проездного документа (рублей)",
+    "enName": "Ticket cost",
+    "type": {
+     "name": "Дробное число",
+     "typeTag": "float"
+    },
+    "order": 9,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 531,
+    "catalogAttrId": 12188,
+    "techName": "TicketValidity",
+    "name": "Срок действия проездного документа",
+    "enName": "The validity of the ticket",
+    "type": {
+     "name": "Строка",
+     "typeTag": "string"
+    },
+    "order": 10,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   }
+  ],
+  "versionNum": 4,
+  "openDate": "24.01.2017 11:42:46",
+  "publicationStatusTagId": "actual",
+  "publicationCatalogId": 399,
+  "hasGeo": false
+ },
+ "release": {
+  "releaseNum": 59,
+  "createDate": "15.01.2026 19:59:12",
+  "openDate": "15.01.2026 19:59:12",
+  "publicationStatus": "actual",
+  "cntObjects": 135
+ },
+ "isFavourite": false,
+ "isSubscribe": false
+}

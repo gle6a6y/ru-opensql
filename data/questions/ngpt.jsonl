@@ -1,0 +1,81 @@
+{"db_id":"ngpt","question":"Сколько всего маршрутов в базе?","sql":"SELECT COUNT(*) FROM routes;"}
+{"db_id":"ngpt","question":"Сколько трамвайных маршрутов?","sql":"SELECT COUNT(*) FROM routes WHERE route_type = 0;"}
+{"db_id":"ngpt","question":"Сколько автобусных маршрутов?","sql":"SELECT COUNT(*) FROM routes WHERE route_type = 3;"}
+{"db_id":"ngpt","question":"Сколько маршрутов у ГУП «Мосгортранс»?","sql":"SELECT COUNT(*) FROM routes r JOIN agencies a ON r.agency_code = a.agency_code WHERE a.agency_name = 'ГУП Мосгортранс';"}
+{"db_id":"ngpt","question":"Сколько маршрутов у ООО «СТАРТРАНС»?","sql":"SELECT COUNT(*) FROM routes r JOIN agencies a ON r.agency_code = a.agency_code WHERE a.agency_name = 'ООО СТАРТРАНС';"}
+{"db_id":"ngpt","question":"Сколько маршрутов у ООО «Трансавтолиз»?","sql":"SELECT COUNT(*) FROM routes r JOIN agencies a ON r.agency_code = a.agency_code WHERE a.agency_name = 'ООО Трансавтолиз';"}
+{"db_id":"ngpt","question":"Сколько маршрутов у ООО «Гортакси»?","sql":"SELECT COUNT(*) FROM routes r JOIN agencies a ON r.agency_code = a.agency_code WHERE a.agency_name = 'ООО Гортакси';"}
+{"db_id":"ngpt","question":"Сколько маршрутов у ООО «Таксомоторный парк № 20»?","sql":"SELECT COUNT(*) FROM routes r JOIN agencies a ON r.agency_code = a.agency_code WHERE a.agency_name = 'ООО Таксомоторный парк № 20';"}
+{"db_id":"ngpt","question":"У какого перевозчика больше всего маршрутов?","sql":"SELECT a.agency_name FROM routes r JOIN agencies a ON r.agency_code = a.agency_code GROUP BY a.agency_name ORDER BY COUNT(*) DESC LIMIT 1;"}
+{"db_id":"ngpt","question":"У какого перевозчика меньше всего маршрутов?","sql":"SELECT a.agency_name FROM routes r JOIN agencies a ON r.agency_code = a.agency_code GROUP BY a.agency_name ORDER BY COUNT(*) ASC LIMIT 1;"}
+{"db_id":"ngpt","question":"Выведите всех перевозчиков и число их маршрутов, отсортируйте по числу маршрутов по убыванию.","sql":"SELECT a.agency_name, COUNT(*) AS routes_count FROM routes r JOIN agencies a ON r.agency_code = a.agency_code GROUP BY a.agency_name ORDER BY routes_count DESC;"}
+{"db_id":"ngpt","question":"У скольких транспортных предприятий не указан сайт?","sql":"SELECT COUNT(*) FROM agencies WHERE agency_url IS NULL;"}
+{"db_id":"ngpt","question":"Какой сайт указан у ГУП «Мосгортранс»?","sql":"SELECT agency_url FROM agencies WHERE agency_name = 'ГУП Мосгортранс';"}
+{"db_id":"ngpt","question":"Сколько всего остановок?","sql":"SELECT COUNT(*) FROM stops;"}
+{"db_id":"ngpt","question":"Сколько остановок с павильоном?","sql":"SELECT COUNT(*) FROM stops WHERE has_pavilion = 1;"}
+{"db_id":"ngpt","question":"Сколько остановок без павильона?","sql":"SELECT COUNT(*) FROM stops WHERE has_pavilion = 0;"}
+{"db_id":"ngpt","question":"Сколько остановок подключено к электросети?","sql":"SELECT COUNT(*) FROM stops WHERE electrification = 'Подключен';"}
+{"db_id":"ngpt","question":"Сколько остановок с запланированным подключением к электросети?","sql":"SELECT COUNT(*) FROM stops WHERE electrification = 'Подключение запланировано';"}
+{"db_id":"ngpt","question":"Сколько остановок, для которых подключение к электросети не предусмотрено?","sql":"SELECT COUNT(*) FROM stops WHERE electrification = 'Подключение не предусмотрено';"}
+{"db_id":"ngpt","question":"Сколько остановок относится к ГУП «Мосгортранс»?","sql":"SELECT COUNT(*) FROM stops WHERE operator_name = 'ГУП Мосгортранс';"}
+{"db_id":"ngpt","question":"Сколько остановок относится к ГУП «Московский Метрополитен»?","sql":"SELECT COUNT(*) FROM stops WHERE operator_name = 'ГУП Московский Метрополитен';"}
+{"db_id":"ngpt","question":"Сколько остановок обслуживается только автобусами?","sql":"SELECT COUNT(*) FROM stops WHERE transport_type = 'Автобус';"}
+{"db_id":"ngpt","question":"Сколько остановок обслуживает трамвай?","sql":"SELECT COUNT(*) FROM stops WHERE transport_type LIKE '%Трамвай%';"}
+{"db_id":"ngpt","question":"Сколько остановок обслуживается несколькими видами транспорта?","sql":"SELECT COUNT(*) FROM stops WHERE transport_type LIKE '%,%';"}
+{"db_id":"ngpt","question":"Сколько остановок с названием «Поликлиника»?","sql":"SELECT COUNT(*) FROM stops WHERE stop_name = 'Поликлиника';"}
+{"db_id":"ngpt","question":"Сколько остановок с названием «Школа»?","sql":"SELECT COUNT(*) FROM stops WHERE stop_name = 'Школа';"}
+{"db_id":"ngpt","question":"Какое название остановки встречается чаще всего?","sql":"SELECT stop_name FROM stops GROUP BY stop_name ORDER BY COUNT(*) DESC LIMIT 1;"}
+{"db_id":"ngpt","question":"Сколько различных названий остановок есть в базе?","sql":"SELECT COUNT(DISTINCT stop_name) FROM stops;"}
+{"db_id":"ngpt","question":"Сколько остановок с названием, начинающимся на «Метро»?","sql":"SELECT COUNT(*) FROM stops WHERE stop_name LIKE 'Метро%';"}
+{"db_id":"ngpt","question":"Сколько остановок с названием, начинающимся на «Больница»?","sql":"SELECT COUNT(*) FROM stops WHERE stop_name LIKE 'Больница%';"}
+{"db_id":"ngpt","question":"Сколько остановок с названием, начинающимся на «Детская»?","sql":"SELECT COUNT(*) FROM stops WHERE stop_name LIKE 'Детская%';"}
+{"db_id":"ngpt","question":"Сколько остановок с названием «Магазин»?","sql":"SELECT COUNT(*) FROM stops WHERE stop_name = 'Магазин';"}
+{"db_id":"ngpt","question":"Сколько остановок с названием «По требованию»?","sql":"SELECT COUNT(*) FROM stops WHERE stop_name = 'По требованию';"}
+{"db_id":"ngpt","question":"Сколько остановок с павильоном подключено к электросети?","sql":"SELECT COUNT(*) FROM stops WHERE has_pavilion = 1 AND electrification = 'Подключен';"}
+{"db_id":"ngpt","question":"Сколько остановок с павильоном, но без предусмотренного подключения к электросети?","sql":"SELECT COUNT(*) FROM stops WHERE has_pavilion = 1 AND electrification = 'Подключение не предусмотрено';"}
+{"db_id":"ngpt","question":"Сколько различных операторов указано у остановок?","sql":"SELECT COUNT(DISTINCT operator_name) FROM stops WHERE operator_name IS NOT NULL;"}
+{"db_id":"ngpt","question":"Сколько остановок не имеет указанного оператора?","sql":"SELECT COUNT(*) FROM stops WHERE operator_name IS NULL;"}
+{"db_id":"ngpt","question":"Сколько остановок с павильоном относится к ГУП «Мосгортранс»?","sql":"SELECT COUNT(*) FROM stops WHERE has_pavilion = 1 AND operator_name = 'ГУП Мосгортранс';"}
+{"db_id":"ngpt","question":"Сколько остановок с павильоном относится к ГУП «Московский Метрополитен»?","sql":"SELECT COUNT(*) FROM stops WHERE has_pavilion = 1 AND operator_name = 'ГУП Московский Метрополитен';"}
+{"db_id":"ngpt","question":"Сколько остановок расположено севернее 56-й параллели?","sql":"SELECT COUNT(*) FROM stops WHERE latitude > 56;"}
+{"db_id":"ngpt","question":"Сколько остановок находится восточнее 38 градусов восточной долготы?","sql":"SELECT COUNT(*) FROM stops WHERE longitude > 38;"}
+{"db_id":"ngpt","question":"Сколько календарных сервисов есть в базе?","sql":"SELECT COUNT(*) FROM calendar;"}
+{"db_id":"ngpt","question":"Сколько календарных сервисов не работают ни в субботу, ни в воскресенье?","sql":"SELECT COUNT(*) FROM calendar WHERE saturday = 0 AND sunday = 0;"}
+{"db_id":"ngpt","question":"Сколько календарных сервисов работают каждый день недели?","sql":"SELECT COUNT(*) FROM calendar WHERE monday = 1 AND tuesday = 1 AND wednesday = 1 AND thursday = 1 AND friday = 1 AND saturday = 1 AND sunday = 1;"}
+{"db_id":"ngpt","question":"Сколько календарных сервисов работают по пятницам?","sql":"SELECT COUNT(*) FROM calendar WHERE friday = 1;"}
+{"db_id":"ngpt","question":"Сколько календарных сервисов работают только по выходным?","sql":"SELECT COUNT(*) FROM calendar WHERE monday = 0 AND tuesday = 0 AND wednesday = 0 AND thursday = 0 AND friday = 0 AND (saturday = 1 OR sunday = 1);"}
+{"db_id":"ngpt","question":"С какой даты начинается самый ранний календарный сервис?","sql":"SELECT MIN(start_date) FROM calendar;"}
+{"db_id":"ngpt","question":"Какая самая поздняя дата окончания действия календарного сервиса?","sql":"SELECT MAX(end_date) FROM calendar;"}
+{"db_id":"ngpt","question":"Сколько календарных сервисов заканчиваются 31 декабря 2030 года?","sql":"SELECT COUNT(*) FROM calendar WHERE end_date = '2030-12-31';"}
+{"db_id":"ngpt","question":"Сколько всего рейсов в базе?","sql":"SELECT COUNT(*) FROM trips;"}
+{"db_id":"ngpt","question":"Сколько рейсов у маршрута 1346?","sql":"SELECT COUNT(*) FROM trips t JOIN routes r ON t.route_id = r.route_id WHERE r.route_short_name = '1346';"}
+{"db_id":"ngpt","question":"Какой номер маршрута имеет больше всего рейсов?","sql":"SELECT r.route_short_name FROM trips t JOIN routes r ON t.route_id = r.route_id GROUP BY r.route_id, r.route_short_name ORDER BY COUNT(*) DESC LIMIT 1;"}
+{"db_id":"ngpt","question":"Сколько маршрутов имеют хотя бы один рейс?","sql":"SELECT COUNT(DISTINCT route_id) FROM trips;"}
+{"db_id":"ngpt","question":"Сколько маршрутов не имеют ни одного рейса?","sql":"SELECT COUNT(*) FROM routes r WHERE NOT EXISTS (SELECT 1 FROM trips t WHERE t.route_id = r.route_id);"}
+{"db_id":"ngpt","question":"Сколько рейсов записано с direction_id = 1?","sql":"SELECT COUNT(*) FROM trips WHERE direction_id = 1;"}
+{"db_id":"ngpt","question":"Сколько календарных сервисов не используется ни в одном рейсе?","sql":"SELECT COUNT(*) FROM calendar c WHERE NOT EXISTS (SELECT 1 FROM trips t WHERE t.service_id = c.service_id);"}
+{"db_id":"ngpt","question":"Сколько рейсов у сервиса 3181338?","sql":"SELECT COUNT(*) FROM trips WHERE service_id = 3181338;"}
+{"db_id":"ngpt","question":"Какой сервис имеет больше всего рейсов?","sql":"SELECT service_id FROM trips GROUP BY service_id ORDER BY COUNT(*) DESC LIMIT 1;"}
+{"db_id":"ngpt","question":"Сколько рейсов у автобусных маршрутов?","sql":"SELECT COUNT(*) FROM trips t JOIN routes r ON t.route_id = r.route_id WHERE r.route_type = 3;"}
+{"db_id":"ngpt","question":"Сколько рейсов у трамвайных маршрутов?","sql":"SELECT COUNT(*) FROM trips t JOIN routes r ON t.route_id = r.route_id WHERE r.route_type = 0;"}
+{"db_id":"ngpt","question":"У какого перевозчика больше всего рейсов?","sql":"SELECT a.agency_name FROM trips t JOIN routes r ON t.route_id = r.route_id JOIN agencies a ON r.agency_code = a.agency_code GROUP BY a.agency_name ORDER BY COUNT(*) DESC LIMIT 1;"}
+{"db_id":"ngpt","question":"Сколько рейсов у маршрутов ООО «СТАРТРАНС»?","sql":"SELECT COUNT(*) FROM trips t JOIN routes r ON t.route_id = r.route_id JOIN agencies a ON r.agency_code = a.agency_code WHERE a.agency_name = 'ООО СТАРТРАНС';"}
+{"db_id":"ngpt","question":"Какой перевозчик обслуживает маршрут 466?","sql":"SELECT a.agency_name FROM routes r JOIN agencies a ON r.agency_code = a.agency_code WHERE r.route_short_name = '466';"}
+{"db_id":"ngpt","question":"Какой перевозчик обслуживает маршрут 1346?","sql":"SELECT a.agency_name FROM routes r JOIN agencies a ON r.agency_code = a.agency_code WHERE r.route_short_name = '1346';"}
+{"db_id":"ngpt","question":"Какой номер маршрута идёт от станции метро «Университет» до Метрогородка?","sql":"SELECT route_short_name FROM routes WHERE route_long_name = 'Метро «Университет» - Метрогородок';"}
+{"db_id":"ngpt","question":"Сколько маршрутов имеют в номере букву «е»?","sql":"SELECT COUNT(*) FROM routes WHERE route_short_name LIKE '%е%';"}
+{"db_id":"ngpt","question":"Сколько маршрутов начинаются с буквы «Т» в номере?","sql":"SELECT COUNT(*) FROM routes WHERE route_short_name LIKE 'Т%';"}
+{"db_id":"ngpt","question":"Сколько рейсов у сервисов, работающих каждый день недели?","sql":"SELECT COUNT(*) FROM trips t JOIN calendar c ON t.service_id = c.service_id WHERE c.monday = 1 AND c.tuesday = 1 AND c.wednesday = 1 AND c.thursday = 1 AND c.friday = 1 AND c.saturday = 1 AND c.sunday = 1;"}
+{"db_id":"ngpt","question":"Сколько рейсов у сервисов, которые не работают по выходным?","sql":"SELECT COUNT(*) FROM trips t JOIN calendar c ON t.service_id = c.service_id WHERE c.saturday = 0 AND c.sunday = 0;"}
+{"db_id":"ngpt","question":"Сколько календарных сервисов имеют больше 300 рейсов?","sql":"SELECT COUNT(*) FROM (SELECT service_id FROM trips GROUP BY service_id HAVING COUNT(*) > 300);"}
+{"db_id":"ngpt","question":"Сколько маршрутов имеют больше 600 рейсов?","sql":"SELECT COUNT(*) FROM (SELECT route_id FROM trips GROUP BY route_id HAVING COUNT(*) > 600);"}
+{"db_id":"ngpt","question":"Сколько маршрутов имеют рейсы в обоих направлениях?","sql":"SELECT COUNT(*) FROM (SELECT route_id FROM trips GROUP BY route_id HAVING COUNT(DISTINCT direction_id) = 2);"}
+{"db_id":"ngpt","question":"Выведите пять сервисов с наибольшим числом рейсов: service_id и число рейсов.","sql":"SELECT service_id, COUNT(*) AS trips_count FROM trips GROUP BY service_id ORDER BY trips_count DESC LIMIT 5;"}
+{"db_id":"ngpt","question":"Чему равно среднее число рейсов на маршрут по маршрутам, у которых есть рейсы? Округлите до целого.","sql":"SELECT ROUND(AVG(cnt)) FROM (SELECT COUNT(*) AS cnt FROM trips GROUP BY route_id);"}
+{"db_id":"ngpt","question":"Сколько маршрутов имеют больше рейсов, чем в среднем по маршрутам с рейсами?","sql":"SELECT COUNT(*) FROM (SELECT route_id, COUNT(*) AS cnt FROM trips GROUP BY route_id) WHERE cnt > (SELECT AVG(c) FROM (SELECT COUNT(*) AS c FROM trips GROUP BY route_id));"}
+{"db_id":"ngpt","question":"Выведите перевозчиков и число их маршрутов, а также место в рейтинге по числу маршрутов (1 — больше всего).","sql":"SELECT a.agency_name, COUNT(*) AS routes_count, RANK() OVER (ORDER BY COUNT(*) DESC) AS rnk FROM routes r JOIN agencies a ON r.agency_code = a.agency_code GROUP BY a.agency_name ORDER BY rnk, a.agency_name;"}
+{"db_id":"ngpt","question":"Сколько маршрутов у перевозчиков, у которых не указан сайт?","sql":"SELECT COUNT(*) FROM routes r JOIN agencies a ON r.agency_code = a.agency_code WHERE a.agency_url IS NULL;"}
+{"db_id":"ngpt","question":"Сколько рейсов у перевозчика, у которого меньше всего маршрутов?","sql":"SELECT COUNT(*) FROM trips t JOIN routes r ON t.route_id = r.route_id WHERE r.agency_code = (SELECT agency_code FROM routes GROUP BY agency_code ORDER BY COUNT(*) ASC LIMIT 1);"}
+{"db_id":"ngpt","question":"Какой номер маршрута имеет больше всего рейсов среди трамвайных маршрутов?","sql":"SELECT r.route_short_name FROM trips t JOIN routes r ON t.route_id = r.route_id WHERE r.route_type = 0 GROUP BY r.route_id, r.route_short_name ORDER BY COUNT(*) DESC LIMIT 1;"}
+{"db_id":"ngpt","question":"Сколько маршрутов у перевозчика, который обслуживает больше всего рейсов?","sql":"SELECT COUNT(*) FROM routes WHERE agency_code = (SELECT r.agency_code FROM trips t JOIN routes r ON t.route_id = r.route_id GROUP BY r.agency_code ORDER BY COUNT(*) DESC LIMIT 1);"}
+{"db_id":"ngpt","question":"Сколько остановок с павильоном у ГУП «Мосгортранс» не подключено к электросети?","sql":"SELECT COUNT(*) FROM stops WHERE operator_name = 'ГУП Мосгортранс' AND electrification != 'Подключен';"}

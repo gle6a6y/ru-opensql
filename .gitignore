@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+data/raw/
+*.zip
+.env
+
+.tmp_pip/
+report/edge_profile/
+.report_tmp/

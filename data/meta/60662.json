@@ -1,0 +1,510 @@
+{
+ "generalInfo": {
+  "fullName": "Маршруты и остановки наземного городского пассажирского транспорта (Остановки)",
+  "fullNameEn": "Public transport (stops)",
+  "publicationStatusTagId": "published",
+  "identNumber": {
+   "inn": "7704786030",
+   "identName": "ostanovkiNGPT"
+  },
+  "oiv": {
+   "id": 1157,
+   "name": "Департамент транспорта и развития дорожно-транспортной инфраструктуры города Москвы",
+   "nameEn": "Moscow Department of transport and development of road transport infrastructure "
+  },
+  "respPersonFIO": "Подкорытова Виктория Александровна",
+  "respPersonEmail": "PodkorytovaVA@transport.mos.ru",
+  "respPersonPhone": "+7 (495) 361-79-40 доб. 2027",
+  "thematicCategory": {
+   "id": 12,
+   "name": "Дороги и транспорт",
+   "nameEn": "Roads and transport"
+  },
+  "kindDataset": {
+   "id": 4,
+   "name": "Реестр"
+  },
+  "typeDataset": {
+   "id": 1,
+   "name": "Городской межотраслевой (межведомственный)"
+  },
+  "keywords": "маршрут, маршруты, общественный, остановка, остановки, наземный, городской, транспорт, проезд, рейс, расписание, рейсы, автобус, трамвай, троллейбус",
+  "keywordsEn": "route, routes, public, stop, land, city, transport, travel, flight, schedule, flights, bus, tram, trolley",
+  "accountingObject": "Маршруты и расположенные на них остановки наземного городского транспорта на территории города Москвы",
+  "accountingObjectEn": "Routes and stops of land transportation located on the territory of the city of Moscow",
+  "periodUpdate": "По мере поступления изменений из источников актуализации",
+  "firstPublicationDate": "25.06.2018",
+  "seasonality": {
+   "tagId": "notSeasonal",
+   "name": "Несезонный набор данных"
+  },
+  "sefUrl": "7704786030-marshruty-i-ostanovki-nazemnogo-gorodskogo-passajirskogo-transporta-ostanovki",
+  "polygonsSortingTagId": null,
+  "isClusteredByDistrict": false,
+  "isIsoIndicator": false,
+  "isAvailableIndicator": false,
+  "isDataGovRu": true,
+  "forumLink": null,
+  "isDict": false,
+  "dictTypeTagId": null,
+  "useInDatasets": null,
+  "description": "<p>General Transit Feed Specification (GTFS) --- общедоступный формат описания расписаний движения общественного транспорта и сопутствующей географической информации, позволяющий использовать эти данные на картах, в планировщиках маршрутов и других подобных сервисах.</p>\n<p>Лента GTFS -- это коллекция, состоящая как минимум из 6 и до 13 CSV файлов (с расширением .txt), содержащихся в .zip файле.</p>\n<p>Справочник набора открытых данных &lt;&lt;Маршруты и остановки наземного городского пассажирского транспорта (Остановки)&gt;&gt; - один из 6-ти обязательных структурных составляющих GTFS.</p>\n"
+ },
+ "stat": {
+  "rating": 3.5,
+  "numberVotes": 36,
+  "numberView": 28181,
+  "numberDownloads": 3690
+ },
+ "actualData": {
+  "versionNum": 2,
+  "versionOpenDate": "19.12.2025 16:51:41",
+  "releaseNum": 29,
+  "releaseCreateDate": "23.12.2026 18:00:40",
+  "releaseOpenDate": "23.12.2026 18:00:39",
+  "validDate": null
+ },
+ "version": {
+  "attributes": [
+   {
+    "attrId": 69766,
+    "catalogAttrId": 1153023,
+    "techName": "EntryDeleteReason",
+    "name": "Причина удаления записи",
+    "enName": "EntryDeleteReason",
+    "type": {
+     "name": "Справочник",
+     "typeTag": "dict"
+    },
+    "order": 1,
+    "isDisplay": false,
+    "isDisplayInTable": false,
+    "isDisplayInExport": false,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": 1882,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 301,
+    "catalogAttrId": 1153022,
+    "techName": "EntryModifyReason",
+    "name": "Причина изменения записи",
+    "enName": "Entry modify reason",
+    "type": {
+     "name": "Строка",
+     "typeTag": "string"
+    },
+    "order": 2,
+    "isDisplay": false,
+    "isDisplayInTable": false,
+    "isDisplayInExport": false,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69765,
+    "catalogAttrId": 1153021,
+    "techName": "EntryAddReason",
+    "name": "Причина добавления записи",
+    "enName": "EntryAddReason",
+    "type": {
+     "name": "Справочник",
+     "typeTag": "dict"
+    },
+    "order": 3,
+    "isDisplay": false,
+    "isDisplayInTable": false,
+    "isDisplayInExport": false,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": 1881,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 3665,
+    "catalogAttrId": 1153020,
+    "techName": "EntryState",
+    "name": "Состояние записи",
+    "enName": "Entry state",
+    "type": {
+     "name": "Справочник",
+     "typeTag": "dict"
+    },
+    "order": 4,
+    "isDisplay": false,
+    "isDisplayInTable": false,
+    "isDisplayInExport": false,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": 89,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69398,
+    "catalogAttrId": 1153015,
+    "techName": "stop_lon",
+    "name": "Долгота в WGS-84",
+    "enName": "Longitude WGS84",
+    "type": {
+     "name": "Строка",
+     "typeTag": "string"
+    },
+    "order": 5,
+    "isDisplay": false,
+    "isDisplayInTable": false,
+    "isDisplayInExport": false,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69397,
+    "catalogAttrId": 1153014,
+    "techName": "stop_lat",
+    "name": "Широта в WGS-84",
+    "enName": "Latitude WGS84",
+    "type": {
+     "name": "Строка",
+     "typeTag": "string"
+    },
+    "order": 6,
+    "isDisplay": false,
+    "isDisplayInTable": false,
+    "isDisplayInExport": false,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": -1,
+    "catalogAttrId": -1,
+    "techName": "global_id",
+    "name": "global_id",
+    "enName": "global_id",
+    "type": {
+     "name": "Целое число",
+     "typeTag": "INTEGER"
+    },
+    "order": 7,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69394,
+    "catalogAttrId": 1153011,
+    "techName": "stop_id",
+    "name": "Код остановки",
+    "enName": "Stop code",
+    "type": {
+     "name": "Целое число",
+     "typeTag": "integer"
+    },
+    "order": 8,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69395,
+    "catalogAttrId": 1153012,
+    "techName": "stop_name",
+    "name": "Наименование остановки",
+    "enName": "Stop name",
+    "type": {
+     "name": "Строка",
+     "typeTag": "string"
+    },
+    "order": 9,
+    "isDisplay": true,
+    "isDisplayInTable": true,
+    "isDisplayInExport": true,
+    "systemAttr": [
+     "name"
+    ],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69396,
+    "catalogAttrId": 1153013,
+    "techName": "StationName",
+    "name": "Название остановки согласно указателю",
+    "enName": "Station Name",
+    "type": {
+     "name": "Строка",
+     "typeTag": "string"
+    },
+    "order": 10,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69399,
+    "catalogAttrId": 1153016,
+    "techName": "Street",
+    "name": "Наименование улицы, на которой находится остановка",
+    "enName": "Street",
+    "type": {
+     "name": "Строка",
+     "typeTag": "string"
+    },
+    "order": 11,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [
+     "address"
+    ],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 69400,
+    "catalogAttrId": 1153017,
+    "techName": "Direction",
+    "name": "Направление",
+    "enName": "Direction",
+    "type": {
+     "name": "Справочник",
+     "typeTag": "dict"
+    },
+    "order": 12,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": 1874,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 757,
+    "catalogAttrId": 1153018,
+    "techName": "Pavilion",
+    "name": "Наличие павильона",
+    "enName": "Pavilion",
+    "type": {
+     "name": "Флаг",
+     "typeTag": "boolean"
+    },
+    "order": 13,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 758,
+    "catalogAttrId": 1153019,
+    "techName": "OperatingOrgName",
+    "name": "Балансодержатель остановки с павильоном",
+    "enName": "Operating organization name",
+    "type": {
+     "name": "Строка",
+     "typeTag": "string"
+    },
+    "order": 14,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 82609,
+    "catalogAttrId": 1293057,
+    "techName": "PavilionElectrification",
+    "name": "Электроподключение остановочного павильона",
+    "enName": "Pavilion electrification",
+    "type": {
+     "name": "Справочник",
+     "typeTag": "dict"
+    },
+    "order": 15,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": 3341,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": 82610,
+    "catalogAttrId": 1293058,
+    "techName": "TransportType",
+    "name": "Вид транспорта",
+    "enName": "Transport type",
+    "type": {
+     "name": "Справочник",
+     "typeTag": "dict"
+    },
+    "order": 16,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": 3339,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   },
+   {
+    "attrId": -17,
+    "catalogAttrId": -17,
+    "techName": "geoData",
+    "name": "Геоданные",
+    "enName": "Geodata",
+    "type": {
+     "name": "Таблица",
+     "typeTag": "table"
+    },
+    "order": 17,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": [
+     {
+      "attrId": -30,
+      "catalogAttrId": -30,
+      "techName": "coordinates",
+      "name": "Координаты",
+      "enName": "Coordinates",
+      "type": {
+       "name": "Массив",
+       "typeTag": "array"
+      },
+      "order": 1,
+      "isDisplay": true,
+      "isDisplayInTable": false,
+      "isDisplayInExport": true,
+      "systemAttr": [],
+      "childCatalogId": null,
+      "dictId": null,
+      "refDatasetId": null,
+      "refCatalogId": null,
+      "attributes": []
+     },
+     {
+      "attrId": -31,
+      "catalogAttrId": -31,
+      "techName": "type",
+      "name": "Тип геоданных",
+      "enName": "Type of geodata",
+      "type": {
+       "name": "Строка",
+       "typeTag": "string"
+      },
+      "order": 2,
+      "isDisplay": true,
+      "isDisplayInTable": false,
+      "isDisplayInExport": true,
+      "systemAttr": [],
+      "childCatalogId": null,
+      "dictId": null,
+      "refDatasetId": null,
+      "refCatalogId": null,
+      "attributes": []
+     }
+    ]
+   },
+   {
+    "attrId": -23,
+    "catalogAttrId": -23,
+    "techName": "geodata_center",
+    "name": "Центроид",
+    "enName": "Centroid",
+    "type": {
+     "name": "Массив",
+     "typeTag": "array"
+    },
+    "order": 18,
+    "isDisplay": true,
+    "isDisplayInTable": false,
+    "isDisplayInExport": true,
+    "systemAttr": [],
+    "childCatalogId": null,
+    "dictId": null,
+    "refDatasetId": null,
+    "refCatalogId": null,
+    "attributes": null
+   }
+  ],
+  "versionNum": 2,
+  "openDate": "19.12.2025 16:51:41",
+  "publicationStatusTagId": "actual",
+  "publicationCatalogId": 101781,
+  "hasGeo": true
+ },
+ "release": {
+  "releaseNum": 29,
+  "createDate": "23.12.2026 18:00:40",
+  "openDate": "23.12.2026 18:00:39",
+  "publicationStatus": "actual",
+  "cntObjects": 17905
+ },
+ "isFavourite": false,
+ "isSubscribe": false
+}
