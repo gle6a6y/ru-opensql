@@ -2,6 +2,8 @@
 
 Учебный проект по курсу NLP (Autumn 2026). Небольшой бенчмарк: вопрос на русском языке → SQL-запрос к реальной SQLite-базе, собранной из открытых данных [data.mos.ru](https://data.mos.ru).
 
+Репозиторий: https://github.com/gle6a6y/ru-opensql · [Ноутбук для Colab](https://colab.research.google.com/github/gle6a6y/ru-opensql/blob/main/notebooks/colab_run.ipynb)
+
 - **255 пар** «вопрос → SQL» в 4 базах (11 таблиц): наземный транспорт, метро, пассажиропоток, тарифы.
 - Сплиты: **train 140 / dev 50 / test 65**. Тест не использовался при составлении промптов и обучении.
 - Сложность: easy 142, medium 90, hard 23 (эвристика по SQL-фичам, см. `src/build_dataset.py`).
