@@ -28,13 +28,15 @@ md("""# RuOpenSQL — эксперименты на Colab
 - Если ячейка упала, скопируй текст ошибки в чат.
 """)
 
-code("""REPO_URL = "https://github.com/USERNAME/ru-opensql.git"  # будет заменено на реальный URL
+code("""REPO_URL = "https://github.com/gle6a6y/ru-opensql.git"
 REPO_DIR = "/content/ru-opensql"
 
 import os, subprocess, sys
 
 if not os.path.isdir(REPO_DIR):
     subprocess.run(["git", "clone", REPO_URL, REPO_DIR], check=True)
+else:
+    subprocess.run(["git", "-C", REPO_DIR, "pull", "--ff-only"], check=False)
 os.chdir(REPO_DIR)
 print("cwd:", os.getcwd())
 
@@ -42,9 +44,12 @@ print("cwd:", os.getcwd())
 !python --version
 """)
 
-code("""!pip -q install -U transformers accelerate bitsandbytes sentencepiece
-import torch, transformers
+code("""!pip -q install -U transformers accelerate bitsandbytes sentencepiece protobuf
+import torch, transformers, sentencepiece, google.protobuf
 print("torch", torch.__version__, "cuda:", torch.cuda.is_available(), "transformers", transformers.__version__)
+print("protobuf", google.protobuf.__version__, "sentencepiece", sentencepiece.__version__)
+if not torch.cuda.is_available():
+    raise RuntimeError("GPU не подключён. Runtime -> Change runtime type -> T4 GPU, сохрани и перезапусти среду.")
 """)
 
 md("""## 1. ruT5-base (классический baseline, файнтюн на train)

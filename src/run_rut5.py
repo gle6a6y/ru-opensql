@@ -46,7 +46,11 @@ def main():
     torch.manual_seed(42)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     print("device:", device, "| model:", args.model, flush=True)
-    tok = AutoTokenizer.from_pretrained(args.model)
+    try:
+        tok = AutoTokenizer.from_pretrained(args.model)
+    except Exception as e:
+        print("fast tokenizer failed, fallback to slow:", repr(e)[:300], flush=True)
+        tok = AutoTokenizer.from_pretrained(args.model, use_fast=False)
     model = AutoModelForSeq2SeqLM.from_pretrained(args.model).to(device)
 
     train = load_jsonl(os.path.join(ROOT, "data", "train.jsonl"))
