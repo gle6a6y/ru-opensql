@@ -139,9 +139,19 @@ def main():
     def flush_para():
         nonlocal para_buf
         if para_buf:
+            text = " ".join(para_buf)
             p = doc.add_paragraph()
-            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-            add_inline(p, " ".join(para_buf))
+            if text.startswith("**Table ") or text.startswith("**Figure "):
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                p.paragraph_format.space_before = Pt(2)
+                p.paragraph_format.space_after = Pt(8)
+                add_inline(p, text, size=9.5)
+            elif text in ("Глеб Легостаев", "Декабрь 2026"):
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                add_inline(p, text, size=11)
+            else:
+                p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+                add_inline(p, text)
             para_buf = []
 
     while i < len(lines):
@@ -165,6 +175,8 @@ def main():
             lvl = min(len(m.group(1)), 3)
             h = doc.add_heading(level=lvl)
             add_inline(h, m.group(2))
+            if lvl == 1:
+                h.alignment = WD_ALIGN_PARAGRAPH.CENTER
             i += 1
             continue
         if s.startswith("|") and "|" in s[1:]:
