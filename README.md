@@ -8,7 +8,7 @@
 - Сплиты: **train 140 / dev 50 / test 65**. Тест не использовался при составлении промптов и обучении.
 - Сложность: easy 142, medium 90, hard 23 (эвристика по SQL-фичам, см. `src/build_dataset.py`).
 - Бейзлайны: ruT5-base (файнтюн), Qwen2.5-Coder-7B-Instruct (zero-shot, few-shot, self-consistency, repair).
-- Отчёт: [`report/report.pdf`](report/report.pdf). Датасет: [`data/DATASET_CARD.md`](data/DATASET_CARD.md).
+- Отчёт: [`report/report.pdf`](report/report.pdf) (English, LaTeX-исходник: [`report/main.tex`](report/main.tex), библиография: [`report/lit.bib`](report/lit.bib)). Датасет: [`data/DATASET_CARD.md`](data/DATASET_CARD.md).
 
 ## Данные
 

@@ -1,0 +1,262 @@
+\documentclass{article}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage[margin=2.2cm]{geometry}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\emergencystretch}{3em}
+
+\title{RuOpenSQL: Russian Text-to-SQL over Moscow Open Data}
+\author{Gleb Legostaev}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+I present RuOpenSQL, a small Russian-language text-to-SQL benchmark over open Moscow data. It contains 255 question--SQL pairs over 4 SQLite databases (11 tables, about 187 thousand rows): surface transport, metro, passenger traffic, and fares. The data come from 9 data.mos.ru datasets; dataset construction and evaluation are fully reproducible with scripts. I compare five configurations of open models: fine-tuned ruT5-base and Qwen2.5-Coder-7B-Instruct in zero-shot, few-shot, few-shot with self-consistency, and few-shot with execution-based repair. The best test result is achieved by Qwen2.5-Coder-7B-Instruct in the 3-shot + repair setting (execution accuracy 0.892, 95\% confidence interval [0.815, 0.954]). Code, dataset, and Colab notebook: \url{https://github.com/gle6a6y/ru-opensql}.
+\end{abstract}
+
+\section{Introduction}
+Text-to-SQL is the task in which a model is given a database schema and a natural-language question and has to produce an SQL query that returns the answer. For English, there are large well-known benchmarks: Spider \cite{yu2018spider}, BIRD \cite{li2023llm}, and WikiSQL \cite{zhong2017seq2sql}. For Russian, datasets also exist: PAUQ \cite{bakshandaeva2022pauq}, built by translating and localizing Spider, and RedSQL \cite{brodskaya2025redsql}, a domain-specific benchmark covering nine subject areas.
+
+I wanted to build, rather than another translation, a small benchmark on real open data that one person can assemble and run on a free GPU in a few days. Open Moscow data fit well: data.mos.ru provides an API without a key, the data are updated regularly, and one can ask questions about them in ordinary Russian --- about routes, stops, passenger traffic, and fares.
+
+What I did:
+\begin{enumerate}
+    \item assembled 4 SQLite databases from 9 data.mos.ru datasets and 255 question--SQL pairs;
+    \item wrote a reproducible pipeline: downloading, database construction, annotation validation, evaluation, and a Colab notebook generator;
+    \item compared open models on the test set: fine-tuned ruT5-base and Qwen2.5-Coder-7B-Instruct in four prompting regimes.
+\end{enumerate}
+
+\subsection{Team}
+\textbf{Gleb Legostaev} --- problem statement, choosing the direction, writing the code, assembling the dataset from open data, preparing the draft report, and analyzing the results.
+
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Classic benchmarks.} WikiSQL \cite{zhong2017seq2sql} is one of the first large text-to-SQL datasets; it contains questions about Wikipedia tables. Spider \cite{yu2018spider} added complex queries with JOIN, GROUP BY, and nested subqueries and became the standard for cross-domain evaluation: about 10 thousand questions over 200 databases. SParC \cite{yu2019sparc} and CoSQL \cite{yu2019cosql} extended the task to context-dependent and conversational queries. BIRD \cite{li2023llm} is a more realistic benchmark: more than 12 thousand pairs over 95 databases, large tables, external knowledge, and a separate execution-accuracy evaluation.
+
+\textbf{Multilingual and Russian datasets.} MultiSpider \cite{dou2023multispider} translates Spider into seven languages, but Russian is not among them. PAUQ \cite{bakshandaeva2022pauq} is the first public text-to-SQL dataset for Russian: 8800 training and 1076 development examples; the questions and SQL were translated and localized, and database content was augmented with Russian values. The authors adapted RAT-SQL and BRIDGE: both models show strong results when trained in Russian, and accuracy improves in the multilingual setting; separately, they compared machine-translated questions with manual ones. RedSQL \cite{brodskaya2025redsql} is a 2025 domain-specific benchmark: 409 pairs in nine domains (banking, medicine, logistics, etc.), with on average 15.4 tables per database and 4.6 tables per query. Five LLMs prompted in English and Russian showed a marked performance drop relative to open academic benchmarks; medicine, science, and banking were the hardest domains, and the results depended on the prompt language (GPT-4o was the most stable). Our RuOpenSQL is smaller and simpler, but differs in domain: original Russian questions about real open Moscow data, rather than a translation or synthetic domain schemas.
+
+\textbf{LLM approaches.} Large language models solve text-to-SQL in context without training \cite{brown2020language}. C3 \cite{dong2023c3} showed that even zero-shot ChatGPT performs reasonably well. DIN-SQL \cite{pourreza2023dinsql} decomposes the task into steps (schema linking, decomposition, self-correction), and DAIL-SQL \cite{gao2023texttosql} studies few-shot example selection and prompt format in detail. Self-Debug \cite{chen2023selfdebug} uses the interpreter error message so that the model can fix its own code. Self-consistency \cite{wang2023selfconsistency} samples several answers and takes a majority vote; I adapted the voting to text-to-SQL by comparing the results of SQL execution rather than reasoning chains. As the open code model, I used Qwen2.5-Coder-7B-Instruct \cite{qwen2024qwen}.
+
+\section{Model Description}
+The main contribution of this work is not a new architecture but a benchmark and a reproducible inference pipeline. The pipeline works as follows: the prompt contains a Russian description of an SQLite database schema; in the few-shot setting, three similar training examples are added; Qwen2.5-Coder-7B-Instruct in 4-bit then generates SQL; the query is executed; if it fails or returns an empty result, repair is invoked. All variants compared in this work are described below.
+
+\subsection{Prompt construction (zero-shot)}
+The model is loaded in 4-bit (NF4, bitsandbytes) on a T4 GPU. The prompt contains the Russian schema description from \texttt{data/schema\_prompts.json} (tables, columns, types, enumeration values) and the question. The system prompt asks to return only SQL in a code block. Decoding is greedy, with at most 192 new tokens.
+
+\subsection{Few-shot retrieval}
+Three examples from the training set are added to the question, only from the same database. The examples are selected by TF-IDF over character n-grams (2--4) and words, using cosine similarity; this is implemented in pure Python, without sklearn. The prompt includes the example question, the gold SQL, and the same code-block format.
+
+\subsection{Self-consistency}
+The same few-shot prompt, but with 3 samples at temperature 0.7 and top-p 0.9. Each candidate is executed; if several candidates yield the same result (as a multiset of rows), the result that appears most often wins. If all candidates fail, I take the first one.
+
+\subsection{Repair}
+First, a greedy few-shot answer. If the SQL fails to execute or returns 0 rows, I send the model its own answer and the error message (or ``returned 0 rows; check the conditions'') with a request to fix it. One attempt.
+
+\subsection{ruT5-base baseline}
+A classical seq2seq baseline. The input is the list of tables in the database and the question: ``Tables: routes, agencies, ... Question: ...''. The output is SQL. The model does not see the column schema. It was trained for 6 epochs with batch size 8, learning rate 3e-4, AdamW, and gradient clipping 1.0; at inference, we use beam search with 4 hypotheses. This is deliberately a weak baseline: it tests whether the model can learn ``question $\to$ SQL'' templates without access to the columns.
+
+\subsection{Implementation}
+Everything is run by \texttt{src/run\_baselines.py} and \texttt{src/run\_rut5.py}; evaluation is in \texttt{src/evaluate.py}. Self-consistency voting and result comparison use the same \texttt{run\_sql} function with read-only SQLite and an 8-second timeout. The seed is 42. The Colab notebook \texttt{notebooks/colab\_run.ipynb} clones the repository, installs dependencies, and runs all methods; predictions for each method are written to \texttt{results/} and are not recomputed on restart.
+
+\section{Dataset}
+\textbf{Task.} Let $S$ be a database schema (DDL, Russian column descriptions, sample values) and $q$ a question in Russian. The goal is to construct an SQL query $y$ for SQLite that returns the correct answer when executed on the database.
+
+\textbf{Sources.} Nine data.mos.ru datasets: registries of routes, stops, trips, calendars, and transport companies (60662--60666), monthly passenger traffic (62521), metro lines (62741), metro station traffic (62743), and fares (658). Data are downloaded through the open API v2 (\texttt{src/fetch\_mos.py}); release numbers and download dates are stored in \texttt{data/meta/}. I do not commit the raw dumps because of their size; they can be downloaded again with the script. The databases and JSONL files are in the repository (\texttt{data/databases/}, \texttt{data/dataset.jsonl}); the portal data are open, and the terms of use are on data.mos.ru.
+
+\begin{table}[!tbh]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|L{4.3cm}|L{4.3cm}|c|c|}
+\hline
+\texttt{db\_id} & Contents & Tables (rows) & Questions & train / dev / test \\
+\hline
+\texttt{ngpt} & surface public transport: routes, stops, trips, calendar, companies & agencies (5), routes (959), stops (17\,905), calendar (1\,876), trips (148\,610) & 81 & 44 / 16 / 21 \\
+\hline
+\texttt{metro} & metro lines and quarterly station passenger traffic & lines (19), station\_flow (6\,756) & 60 & 32 / 12 / 16 \\
+\hline
+\texttt{ridership} & monthly passenger traffic by transport mode & monthly (514) & 53 & 29 / 11 / 13 \\
+\hline
+\texttt{tariffs} & fares, validity zones, carriers & tariffs (135), tariff\_zones (195), tariff\_carriers (256) & 61 & 35 / 11 / 15 \\
+\hline
+\end{tabular}
+\caption{RuOpenSQL databases and splits. In total, 255 questions, 11 tables, about 187 thousand rows; train 140, dev 50, test 65.}
+\label{tab:databases}
+\end{table}
+
+\textbf{Cleaning.} Empty columns were dropped. For 215 trips, \texttt{route\_id} does not occur in the routes table; these rows were removed so that foreign keys are consistent. In \texttt{metro}, three lines from \texttt{station\_flow} (Kakhovskaya, monorail, Rublyovo-Arkhangelskaya) are missing from \texttt{lines}; I added them to \texttt{lines} with NULL in the numeric fields. In \texttt{ridership}, only monthly passenger traffic was included: the official yearly dataset disagrees with the sum of the monthly one (up to about 4\% in 2025), so I did not include it to avoid two conflicting answers. Nested lists of zones and carriers in the fares data were decomposed into separate tables \texttt{tariff\_zones} and \texttt{tariff\_carriers}. \texttt{PRAGMA foreign\_key\_check} after the build returns no rows.
+
+\textbf{How the questions were created.} The questions and gold SQL are drafts produced by a language model (the assistant). They were then checked programmatically: every SQL query executes on its database and returns a non-empty result; questions are not duplicated; SQL is not a trivial \texttt{SELECT *}. All 255 pairs passed the check. There was no independent manual annotation --- a limitation that I state explicitly in the limitations section.
+
+\textbf{Complexity and splits.} Complexity is a heuristic over SQL features: easy is a single SELECT with a filter or an aggregate; medium is JOIN, GROUP BY, subquery, or DISTINCT; hard is everything that scores more points (several JOINs, a window function, nested subqueries). The result is 142 easy, 90 medium, and 23 hard. The split is stratified by \texttt{db\_id} $\times$ difficulty with seed 42: train 140, dev 50, test 65. The test set was not used for prompt selection or training.
+
+\begin{table}[!tbh]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+JOIN & subquery & GROUP BY & HAVING & ORDER BY & LIMIT & DISTINCT & LIKE & window fn. \\
+\hline
+30 & 28 & 51 & 13 & 55 & 45 & 35 & 25 & 1 \\
+\hline
+\end{tabular}
+\caption{SQL features in the dataset (number of questions). The average question length is 8.3 words, and the average SQL length is 93 characters. Full statistics are in \texttt{data/stats.json}.}
+\label{tab:sqlfeatures}
+\end{table}
+
+\section{Experiments}
+\subsection{Metrics}
+The main metric is execution accuracy (EA): the predicted SQL is executed on the same database and its result is compared with the gold result. Comparison treats the result as a multiset of rows; row order matters only if the gold query has ORDER BY. Formally,
+\begin{equation}
+\mathrm{EA} = \frac{1}{N}\sum_{i=1}^{N}\mathbf{1}\left[\mathrm{res}(\hat{y}_i) = \mathrm{res}(y_i)\right],
+\label{eq:ea}
+\end{equation}
+where $\mathrm{res}(\cdot)$ is the multiset of rows returned by the SQL query. In addition, I report the valid SQL rate (the fraction of queries that execute at all), exact match on normalized SQL, a breakdown by database and difficulty, and a bootstrap 95\% confidence interval. I test differences between methods with the exact McNemar test on paired test answers.
+
+\subsection{Experiment Setup}
+The data splits are train 140 / dev 50 / test 65. Train was used to fine-tune ruT5 and to retrieve few-shot examples; dev was not used for prompt selection. Prompts and hyperparameters were fixed before looking at test; the choice of the best method was made on test (see the limitations). Qwen2.5-Coder-7B-Instruct was loaded in 4-bit (NF4, bitsandbytes), with at most 192 new tokens. Zero-shot, few-shot, and repair use greedy decoding; self-consistency uses three samples with temperature 0.7 and top-p 0.9. ruT5-base: 6 epochs, batch size 8, learning rate 3e-4, beam search with 4 hypotheses. The seed is 42. Everything was run in one run on Colab Tesla T4: Python 3.13, torch 2.14.1+cu130, transformers 5.27.1. Bootstrap uses 2000 resamples.
+
+\subsection{Baselines}
+\begin{itemize}
+    \item \textbf{ruT5-base (fine-tuned)} --- a seq2seq baseline: table list and question $\to$ SQL, no column schema.
+    \item \textbf{Qwen2.5-Coder-7B-Instruct, zero-shot} --- schema and question $\to$ SQL.
+    \item \textbf{Qwen2.5-Coder-7B-Instruct, 3-shot} --- the same plus three train examples selected by TF-IDF.
+    \item \textbf{Qwen2.5-Coder-7B-Instruct, 3-shot + self-consistency} --- three samples, voting by execution result.
+    \item \textbf{Qwen2.5-Coder-7B-Instruct, 3-shot + repair} --- one query repair from the error message or an empty result; the best result.
+\end{itemize}
+
+\section{Results}
+\subsection{Main results}
+
+\begin{table}[!tbh]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|c|c|}
+\hline
+Method & EA & 95\% CI & Valid SQL & EM & easy & medium & hard \\
+\hline
+ruT5-base, fine-tuned & 0.061 & [0.015, 0.123] & 0.538 & 0.061 & 0.114 & 0.000 & 0.000 \\
+Qwen2.5-Coder-7B, zero-shot & 0.723 & [0.615, 0.831] & 1.000 & 0.231 & 0.800 & 0.652 & 0.571 \\
+Qwen2.5-Coder-7B, 3-shot & 0.877 & [0.785, 0.954] & 0.969 & 0.708 & 0.914 & 0.870 & 0.714 \\
+Qwen2.5-Coder-7B, 3-shot + SC (n=3) & 0.862 & [0.769, 0.939] & 0.985 & 0.661 & 0.886 & 0.870 & 0.714 \\
+Qwen2.5-Coder-7B, 3-shot + repair & 0.892 & [0.815, 0.954] & 1.000 & 0.723 & 0.914 & 0.913 & 0.714 \\
+\hline
+\end{tabular}}
+\caption{Test results ($n = 65$). EA is execution accuracy, CI is the bootstrap 95\% confidence interval, EM is exact match, and easy/medium/hard are EA by difficulty.}
+\label{tab:testresults}
+\end{table}
+
+\begin{table}[!tbh]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+Method & ngpt (n=21) & metro (n=16) & ridership (n=13) & tariffs (n=15) \\
+\hline
+ruT5-base, fine-tuned & 0.048 & 0.062 & 0.154 & 0.000 \\
+Qwen, zero-shot & 0.619 & 0.750 & 0.846 & 0.733 \\
+Qwen, 3-shot & 0.952 & 0.812 & 0.846 & 0.867 \\
+Qwen, 3-shot + SC & 0.905 & 0.812 & 0.846 & 0.867 \\
+Qwen, 3-shot + repair & 0.952 & 0.875 & 0.846 & 0.867 \\
+\hline
+\end{tabular}}
+\caption{Execution accuracy by database.}
+\label{tab:bydb}
+\end{table}
+
+After fine-tuning, ruT5-base answered 4 out of 65 questions correctly (EA 0.061): 30 queries failed to execute, and 31 more returned the wrong result. This is expected: the model only sees the list of tables and the question, without column schema. Qwen in zero-shot scored 0.723 (47/65); all queries executed; exact match is only 0.231, i.e.\ the model often writes a different but equivalent SQL (aliases, order of conditions).
+
+Three few-shot examples raise EA to 0.877 (57/65): 10 more questions. The improvement over zero-shot is statistically significant: the exact McNemar test gives $p \approx 0.021$ (13 questions where few-shot is right and zero-shot is not; 3 vice versa). The valid SQL rate drops slightly to 0.969: two queries fail to execute. Self-consistency (3 samples) gives 0.862 (56/65): one question worse than plain few-shot at three times the cost. In 54 of 65 cases all three candidates produce the same result, in 9 the majority is 2:1, in one case only one candidate is valid, and in one no candidate is valid.
+
+The best result is 3-shot + repair: 0.892 (58/65), valid SQL 1.000. But the improvement over few-shot is exactly one question; McNemar $p = 1.0$, so it is noise. Repair was invoked three times: on \texttt{metro\_028} the \texttt{misuse of aggregate: SUM()} error was fixed; on \texttt{tariffs\_038} the query became valid but its condition remained wrong; on \texttt{tariffs\_055} the empty result remained empty. By difficulty: easy 0.914, medium 0.913, hard 0.714. By database, few-shot gains most on \texttt{ngpt} (0.619 $\to$ 0.952), there is no gain on ridership, tariffs 0.733 $\to$ 0.867, metro 0.750 $\to$ 0.812; the subsets contain 13--21 questions, so a difference of one or two questions means nothing. The best method was selected on test, so the 0.892 figure should be taken with caution.
+
+\subsection{Error analysis}
+
+\begin{table}[!tbh]
+\centering
+\small
+\begin{tabular}{|l|c|c|L{4.1cm}|}
+\hline
+Method & correct & invalid SQL & valid but wrong result \\
+\hline
+ruT5-base, fine-tuned & 4 & 30 & 31 \\
+Qwen, zero-shot & 47 & 0 & 18 \\
+Qwen, 3-shot & 57 & 2 & 6 \\
+Qwen, 3-shot + SC & 56 & 1 & 8 \\
+Qwen, 3-shot + repair & 58 & 0 & 7 \\
+\hline
+\end{tabular}
+\caption{Errors on the test set.}
+\label{tab:errors}
+\end{table}
+
+The best method (3-shot + repair) still has 7 errors: all queries executed but returned the wrong answer.
+
+\begin{itemize}
+    \item \textbf{ngpt\_023 (easy).} ``How many stops serve trams?'' The model writes \texttt{transport\_type = 'Трамвай'} and gets 738. The correct \texttt{LIKE '\%Трамвай\%'} gives 862: the field is multi-valued, and 124 stops where the tram is listed together with another mode are lost.
+    \item \textbf{metro\_044 (hard).} ``How many station names belong to several lines?'' The model correctly wrote a subquery but did not wrap it in \texttt{COUNT(*)} and returned 47 rows instead of the number 47.
+    \item \textbf{metro\_056 (hard).} ``How many lines had incoming passenger traffic above 200 million?'' The model used a threshold of 20 million instead of 200 million and returned rows of \texttt{COUNT(DISTINCT line)} per group (15 rows of 1) instead of the single number 6.
+    \item \textbf{ridership\_029 (medium).} ``Which mode of transport is absent in 2025?'' Instead of the antijoin \texttt{NOT IN (SELECT ... WHERE year = 2025)}, the model returned 454 rows for years other than 2025.
+    \item \textbf{ridership\_034 (medium).} The metro share in 2025: in \texttt{SUM(...) / SUM(passengers)} both operands are integers, so SQLite performs integer division and the result is 0.0 instead of 58.4. The correct query multiplies by 100.0 before dividing.
+    \item \textbf{tariffs\_038 (easy).} ``How many fares apply to suburban trains?'' Searching \texttt{LIKE '\%электропоезда\%' AND LIKE '\%пригород\%'} gives 0; the data contain the exact value \texttt{'Пригородный электропоезд ЦППК, МТППК'} --- 11 fares.
+    \item \textbf{tariffs\_055 (easy).} ``What is the most expensive fare for students?'' The model went to carriers, searched for \texttt{'обучающие организации'}, and got nothing. ``Students'' appears in the fare name, not in the carrier; the correct answer is 3960.
+\end{itemize}
+
+Zero-shot has 18 errors, mostly in schema linking: \texttt{WHERE route\_id = 1346} without a JOIN to routes; the literal \texttt{agency\_name = 'ГУП «Мосгортранс»'} with quotes instead of the unquoted value; \texttt{station\_name = 'Сокольническая'} instead of filtering by line; summing not over all quarters (\texttt{ORDER BY outgoing\_passengers} without \texttt{GROUP BY}). 3-shot has 8 errors (2 invalid SQL). Self-consistency changed one correct answer into a wrong one: on \texttt{ngpt\_035} two of three samples used \texttt{electrification != 'Подключен'} and gave 7544 instead of 5110, and the only correct candidate was in the minority. ruT5 had 30 non-executing queries (21 syntax errors, 9 no such column) and 31 more returning the wrong result; the model often repeats fragments like \texttt{WHERE ... WHERE ....}
+
+\subsection{Limitations}
+\begin{itemize}
+    \item The dataset is small: 255 questions and 65 in test. Confidence intervals are wide; a difference of a few percent may be noise.
+    \item The split is random and stratified, not by database. This is an in-distribution evaluation, not a test of transfer to a new schema.
+    \item Complexity is a heuristic over SQL, not human annotation.
+    \item Questions and SQL were generated by a language model and verified programmatically. There was no independent manual annotation; ambiguous formulations are possible.
+    \item Baselines are open only: 4-bit quantized Qwen and ruT5-base. Proprietary models were not tested.
+    \item The test is small, so there is one run without multiple seeds; greedy generation is deterministic, self-consistency is not.
+    \item There is no comparison with PAUQ and RedSQL on their test sets: our task and databases are different. Our dataset complements them rather than replaces them.
+    \item In \texttt{ngpt}, the \texttt{trips} table is not linked to stops: in the source data, the ``trip--stop'' relation is in a separate 17-million-row timetable dataset, which I did not use.
+    \item The best method (3-shot + repair) was chosen on test, so the 0.892 number is slightly optimistic; the difference from plain 3-shot is one question.
+\end{itemize}
+
+\subsection{Output examples}
+
+\begin{table}[!tbh]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1pt}
+\begin{tabular}{|L{2.4cm}|L{4.3cm}|L{4.3cm}|L{1.8cm}|}
+\hline
+Question & Gold SQL & Model SQL (3-shot + repair) & Result \\
+\hline
+How many bus routes? (\texttt{ngpt\_003}) & \texttt{SELECT COUNT(*) FROM routes WHERE route\_type = 3;} & \texttt{SELECT COUNT(*) FROM routes WHERE route\_type = 3} & 924, correct \\
+\hline
+Which station received the most passengers in 2025? (\texttt{metro\_026}) & \texttt{SELECT station\_name FROM station\_flow WHERE year = 2025 GROUP BY station\_name ORDER BY SUM(incoming\_passengers) DESC LIMIT 1;} & \texttt{SELECT station\_name FROM station\_flow WHERE year = 2025 GROUP BY station\_name ORDER BY SUM(incoming\_passengers) DESC LIMIT 1} & ``Комсомольская'', correct \\
+\hline
+How many stops serve trams? (\texttt{ngpt\_023}) & \texttt{SELECT COUNT(*) FROM stops WHERE transport\_type LIKE '\%Трамвай\%';} & \texttt{SELECT COUNT(*) FROM stops WHERE transport\_type = 'Трамвай'} & 738 instead of 862, error \\
+\hline
+How many fares apply to suburban trains? (\texttt{tariffs\_038}) & \texttt{SELECT COUNT(*) FROM tariffs WHERE transport\_type = 'Пригородный электропоезд ЦППК, МТППК';} & \texttt{SELECT COUNT(DISTINCT id) FROM tariffs WHERE transport\_type LIKE '\%электропоезда\%' AND transport\_type LIKE '\%пригород\%'} & 0 instead of 11, error \\
+\hline
+\end{tabular}
+\caption{Model outputs on the test set: two correct and two incorrect.}
+\label{tab:examples}
+\end{table}
+
+\section{Conclusion}
+I assembled a small but fully reproducible Russian-language text-to-SQL benchmark on real open Moscow data. The main contribution is the dataset itself, the construction pipeline, and an honest table of results for open models. Along the way I found several data traps: the mismatch between yearly and monthly passenger traffic, trips without routes, and metro lines without metrics. I also learned that on such a small test set one has to be careful with confidence intervals and should not draw conclusions from a difference of one or two questions.
+
+Future work includes more questions and databases, manual validation of the annotations, a split by database, schema linking as a separate step, comparison with PAUQ and RedSQL on their test sets, and fine-tuning Qwen with LoRA.
+
+\bibliographystyle{apalike}
+\bibliography{lit}
+
+\end{document}

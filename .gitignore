@@ -9,3 +9,10 @@ data/raw/
 .tmp_pip/
 report/edge_profile/
 .report_tmp/
+report/*.aux
+report/*.log
+report/*.out
+report/*.blg
+report/*.bbl
+report/*.toc
+report/*.synctex.gz
