@@ -1,0 +1,65 @@
+{"id": "ngpt_003", "db_id": "ngpt", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM routes WHERE route_id = r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r"}
+{"id": "ngpt_013", "db_id": "ngpt", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM calendar WHERE agencies a ON r.agency_name = 'ГУП Мосгортранс';"}
+{"id": "ngpt_014", "db_id": "ngpt", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM stops WHERE stop_name = 'ООО СТАРТРАНС';"}
+{"id": "ngpt_015", "db_id": "ngpt", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM stops WHERE stop_name = 'ОАО СТАРТРАНС';"}
+{"id": "ngpt_021", "db_id": "ngpt", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM stops WHERE operator_name = 'ГУП Метрополитен';"}
+{"id": "ngpt_023", "db_id": "ngpt", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM stops WHERE operator_name = 'Троллейбус';"}
+{"id": "ngpt_026", "db_id": "ngpt", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM stops WHERE stop_name = 'Школа';"}
+{"id": "ngpt_029", "db_id": "ngpt", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM stops WHERE stop_name = 'Метро «Метро»';"}
+{"id": "ngpt_035", "db_id": "ngpt", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM stops WHERE operator_name = 'Подключение запланировано';"}
+{"id": "ngpt_048", "db_id": "ngpt", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM calendar WHERE tuesday = 0;"}
+{"id": "ngpt_051", "db_id": "ngpt", "method": "rut5_base", "raw_output": "SELECT a.agency_name FROM route_id WHERE r.route_id = r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.agency_name = '1346';"}
+{"id": "ngpt_052", "db_id": "ngpt", "method": "rut5_base", "raw_output": "SELECT route_id FROM route_id WHERE route_id = r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r"}
+{"id": "ngpt_057", "db_id": "ngpt", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM trips WHERE r.route_id = r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHER"}
+{"id": "ngpt_058", "db_id": "ngpt", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM trips WHERE friday = 0;"}
+{"id": "ngpt_059", "db_id": "ngpt", "method": "rut5_base", "raw_output": "SELECT r.route_id WHERE r.route_id = r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route"}
+{"id": "ngpt_062", "db_id": "ngpt", "method": "rut5_base", "raw_output": "SELECT a.agency_name FROM route_id WHERE r.route_id = r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.agency_name = 0;"}
+{"id": "ngpt_068", "db_id": "ngpt", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM trips WHERE friday = 1 AND tuesday = 1 AND tuesday = 1 AND tuesday = 1 AND tuesday = 1 AND tuesday = 1 AND tuesday = 1 AND tuesday = 1 AND tuesday = 1 AND tuesday = 1 AND tuesday = 1 AND tuesday = 1 AND tuesday = 1 AND tuesday = 1 AND tuesday = 1 AND tuesday ="}
+{"id": "ngpt_069", "db_id": "ngpt", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM trips WHERE friday = 0;"}
+{"id": "ngpt_075", "db_id": "ngpt", "method": "rut5_base", "raw_output": "SELECT route_id WHERE route_id = r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WH"}
+{"id": "ngpt_077", "db_id": "ngpt", "method": "rut5_base", "raw_output": "SELECT route_id FROM route_id WHERE route_id = r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r"}
+{"id": "ngpt_078", "db_id": "ngpt", "method": "rut5_base", "raw_output": "SELECT a.agency_name FROM route_id WHERE r.route_id = r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.route_id WHERE r.agency_name = 0;"}
+{"id": "metro_001", "db_id": "metro", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM lines WHERE stations_count = 'Московский метрополитен';"}
+{"id": "metro_004", "db_id": "metro", "method": "rut5_base", "raw_output": "SELECT line FROM lines WHERE length_km ORDER B"}
+{"id": "metro_005", "db_id": "metro", "method": "rut5_base", "raw_output": "SELECT SUM(incoming_passengers) FROM lines WHERE line = 'Замоскворецая линия';"}
+{"id": "metro_008", "db_id": "metro", "method": "rut5_base", "raw_output": "SELECT SUM(incoming_passengers) FROM lines WHERE line = 'Кольцевая линия';"}
+{"id": "metro_009", "db_id": "metro", "method": "rut5_base", "raw_output": "SELECT line FROM lines WHERE stations_count ORDER B"}
+{"id": "metro_020", "db_id": "metro", "method": "rut5_base", "raw_output": "SELECT station_name FROM station_flow WHERE year = 2025 GROUP B"}
+{"id": "metro_021", "db_id": "metro", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM lines WHERE length_km"}
+{"id": "metro_026", "db_id": "metro", "method": "rut5_base", "raw_output": "SELECT station_name FROM station_flow WHERE year = 2025 GROUP B"}
+{"id": "metro_028", "db_id": "metro", "method": "rut5_base", "raw_output": "SELECT station_name FROM station_flow WHERE year = 2025 GROUP B"}
+{"id": "metro_031", "db_id": "metro", "method": "rut5_base", "raw_output": "SELECT SUM(incoming_passengers) FROM station_flow WHERE year = 2025;"}
+{"id": "metro_034", "db_id": "metro", "method": "rut5_base", "raw_output": "SELECT SUM(incoming_passengers) FROM station_flow WHERE year = 2024;"}
+{"id": "metro_035", "db_id": "metro", "method": "rut5_base", "raw_output": "SELECT line FROM station_flow WHERE year = 2025 GROUP B"}
+{"id": "metro_044", "db_id": "metro", "method": "rut5_base", "raw_output": "SELECT SUM(incoming_passengers) FROM lines WHERE line = 'Детская линия';"}
+{"id": "metro_048", "db_id": "metro", "method": "rut5_base", "raw_output": "SELECT SUM(incoming_passengers) FROM station_flow WHERE year = 2026;"}
+{"id": "metro_056", "db_id": "metro", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM lines WHERE year = 2025 GROUP B"}
+{"id": "metro_058", "db_id": "metro", "method": "rut5_base", "raw_output": "SELECT station_name FROM station_flow WHERE year = 2025;"}
+{"id": "ridership_001", "db_id": "ridership", "method": "rut5_base", "raw_output": "SELECT ROUND(SUM(passengers) FROM monthly WHERE year = 2025;"}
+{"id": "ridership_004", "db_id": "ridership", "method": "rut5_base", "raw_output": "SELECT SUM(passengers) FROM monthly WHERE year = 2024;"}
+{"id": "ridership_013", "db_id": "ridership", "method": "rut5_base", "raw_output": "SELECT transport_type FROM monthly WHERE year = 2020;"}
+{"id": "ridership_023", "db_id": "ridership", "method": "rut5_base", "raw_output": "SELECT SUM(passengers) FROM monthly WHERE year = 2024 AND transport_type = 'Московский метрополитен';"}
+{"id": "ridership_029", "db_id": "ridership", "method": "rut5_base", "raw_output": "SELECT DISTINCT transport_type FROM monthly WHERE year = 2025;"}
+{"id": "ridership_031", "db_id": "ridership", "method": "rut5_base", "raw_output": "SELECT DISTINCT transport_type FROM monthly WHERE year = 2025;"}
+{"id": "ridership_034", "db_id": "ridership", "method": "rut5_base", "raw_output": "SELECT SUM(passengers) FROM monthly WHERE year = 2025;"}
+{"id": "ridership_035", "db_id": "ridership", "method": "rut5_base", "raw_output": "SELECT SUM(passengers) FROM monthly WHERE year = 2025;"}
+{"id": "ridership_037", "db_id": "ridership", "method": "rut5_base", "raw_output": "SELECT SUM(passengers) FROM monthly WHERE year = 2025;"}
+{"id": "ridership_040", "db_id": "ridership", "method": "rut5_base", "raw_output": "SELECT SUM(passengers) FROM monthly WHERE year = 2026;"}
+{"id": "ridership_045", "db_id": "ridership", "method": "rut5_base", "raw_output": "SELECT SUM(passengers) FROM monthly WHERE year = 2020;"}
+{"id": "ridership_047", "db_id": "ridership", "method": "rut5_base", "raw_output": "SELECT month_name FROM monthly WHERE monday = 1;"}
+{"id": "ridership_050", "db_id": "ridership", "method": "rut5_base", "raw_output": "SELECT SUM(passengers) FROM monthly WHERE year = 2024;"}
+{"id": "tariffs_015", "db_id": "tariffs", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM tariffs WHERE tariff_id = t.id WHERE t.id WHERE t.id WHERE t.id WHERE t.id WHERE t.id WHERE t.id WHERE t.id WHERE t.id WHERE t.id WHERE t.id WHERE t.id WHERE t.t.t.t.t.t.t.t.t.t.t.t.tariff_id WHERE t.id WHERE t.id WHERE t"}
+{"id": "tariffs_017", "db_id": "tariffs", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM tariffs WHERE transport_type = 'Метро «Московский метрополитен»';"}
+{"id": "tariffs_018", "db_id": "tariffs", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM tariffs WHERE transport_type = 'ГУП Мосгортранс';"}
+{"id": "tariffs_021", "db_id": "tariffs", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM tariffs WHERE transport_type = 'ОАО Центральная%';"}
+{"id": "tariffs_024", "db_id": "tariffs", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM tariffs WHERE transport_type = 'Метро «Метро»';"}
+{"id": "tariffs_025", "db_id": "tariffs", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM tariffs WHERE transport_type = 'Метро «Метро»';"}
+{"id": "tariffs_032", "db_id": "tariffs", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM tariffs WHERE number_km"}
+{"id": "tariffs_038", "db_id": "tariffs", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM tariffs WHERE transport_type = 'ООО СТАРТРАНС';"}
+{"id": "tariffs_040", "db_id": "tariffs", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM tariffs WHERE transport_type = 'Московский метрополитен';"}
+{"id": "tariffs_042", "db_id": "tariffs", "method": "rut5_base", "raw_output": "SELECT zone FROM tariffs WHERE zone = 'Зона А';"}
+{"id": "tariffs_046", "db_id": "tariffs", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM tariffs WHERE carrier"}
+{"id": "tariffs_047", "db_id": "tariffs", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM tariffs WHERE transport_type = '«Единый» на 1 сутки' AND transport_type LIKE '%в зоне Центральная%';"}
+{"id": "tariffs_053", "db_id": "tariffs", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM tariffs WHERE transport_type = '90 дней';"}
+{"id": "tariffs_054", "db_id": "tariffs", "method": "rut5_base", "raw_output": "SELECT COUNT(*) FROM tariffs WHERE transport_type = '36 дней';"}
+{"id": "tariffs_055", "db_id": "tariffs", "method": "rut5_base", "raw_output": "SELECT tariff_id FROM tariffs WHERE tariff_id = t.id WHERE t.id WHERE t.id WHERE t.id WHERE t.id WHERE t.id WHERE t.id WHERE t.id WHERE t.id WHERE t.id WHERE t.id WHERE t.id WHERE t.id WHERE t.transport_type = '%';"}

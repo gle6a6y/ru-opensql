@@ -1,0 +1,52 @@
+{
+ "n": 65,
+ "execution_accuracy": 0.8615,
+ "execution_accuracy_ci95": [
+  0.7692,
+  0.9385
+ ],
+ "valid_sql_rate": 0.9846,
+ "exact_match": 0.6615,
+ "by_db": {
+  "metro": {
+   "n": 16,
+   "acc": 0.8125
+  },
+  "ngpt": {
+   "n": 21,
+   "acc": 0.9048
+  },
+  "ridership": {
+   "n": 13,
+   "acc": 0.8462
+  },
+  "tariffs": {
+   "n": 15,
+   "acc": 0.8667
+  }
+ },
+ "by_difficulty": {
+  "easy": {
+   "n": 35,
+   "acc": 0.8857
+  },
+  "hard": {
+   "n": 7,
+   "acc": 0.7143
+  },
+  "medium": {
+   "n": 23,
+   "acc": 0.8696
+  }
+ },
+ "by_ordered": {
+  "False": {
+   "n": 54,
+   "acc": 0.8704
+  },
+  "True": {
+   "n": 11,
+   "acc": 0.8182
+  }
+ }
+}

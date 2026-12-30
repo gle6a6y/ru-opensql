@@ -58,8 +58,8 @@ python src/fetch_mos.py      # скачать сырые JSON (data.mos.ru API v
 python src/build_dbs.py      # собрать 4 SQLite-базы
 python src/build_dataset.py  # собрать датасет, сплиты, schema-промпты
 python src/validate_dataset.py  # проверить, что все gold SQL исполняются
-python src/evaluate.py --split test --predictions results/qwen_zero_shot_test.jsonl \
-    --out-prefix results/qwen_zero_shot_test
+python src/evaluate.py --split test --predictions results/zero_shot_test.jsonl \
+    --out-prefix results/zero_shot_test
 ```
 
 Эксперименты на GPU: открыть `notebooks/colab_run.ipynb` в Colab (T4), выполнять ячейки сверху вниз. Ноутбук сам клонирует репозиторий, ставит зависимости, гоняет ruT5 и Qwen, считает метрики и в конце скачивает `ru_opensql_results.zip`. Ячейки перезапускаемые: уже посчитанные id пропускаются.
@@ -67,6 +67,20 @@ python src/evaluate.py --split test --predictions results/qwen_zero_shot_test.js
 ## Метрика
 
 Основная — **execution accuracy (EA)**: предсказанный SQL исполняется на той же базе, результат сравнивается с эталонным. Сравнение — как мультимножество строк; порядок строк учитывается, только если в эталонном запросе есть `ORDER BY`. Дополнительно: valid SQL rate, exact match по нормализованному SQL, разбивка по базам и сложности, bootstrap 95% CI (`eval_utils.py`).
+
+## Результаты (test, n = 65)
+
+Лучший результат — Qwen2.5-Coder-7B-Instruct, 3-shot + repair: EA 0.892 [0.815, 0.954]. Полная таблица — [results/summary.md](results/summary.md), разбор ошибок — [results/error_analysis.md](results/error_analysis.md).
+
+| Метод | EA | 95% CI |
+|---|---|---|
+| ruT5-base, файнтюн | 0.061 | [0.015, 0.123] |
+| Qwen2.5-Coder-7B, zero-shot | 0.723 | [0.615, 0.831] |
+| Qwen2.5-Coder-7B, 3-shot | 0.877 | [0.785, 0.954] |
+| Qwen2.5-Coder-7B, 3-shot + self-consistency (n=3) | 0.862 | [0.769, 0.939] |
+| Qwen2.5-Coder-7B, 3-shot + repair | 0.892 | [0.815, 0.954] |
+
+Разница между 3-shot и repair — один вопрос (тест МакНемара p = 1.0), так что это шум. Прогон: Colab Tesla T4, Python 3.13, torch 2.14.1+cu130, transformers 5.27.1; Qwen2.5-Coder-7B-Instruct в 4-bit, greedy; для self-consistency — temperature 0.7, 3 сэмпла. Сырые ответы, метрики и per-example разбор лежат в `results/`.
 
 ## Ограничения
 
